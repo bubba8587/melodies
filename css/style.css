@@ -78,6 +78,11 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; margin: 0; font-weight: 70
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.status-pill:empty {
+  visibility: hidden;
+  border-color: transparent;
+  background: transparent;
+}
 .status-pill.final {
   background: rgba(217, 155, 38, 0.25);
   border-color: rgba(244, 198, 94, 0.55);
@@ -1002,6 +1007,7 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     padding: 4px 10px;
     text-align: center;
   }
+  .status-pill:empty { display: none; }
   .hbtns {
     margin-left: auto;
     gap: 4px;
@@ -1023,7 +1029,7 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
     position: sticky;
-    top: 83px;
+    top: 48px;
     z-index: 18;
   }
   .mob-tab {

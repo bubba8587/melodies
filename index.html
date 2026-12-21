@@ -71,10 +71,6 @@
     <div id="mobdisplay" class="mob-display hidden"></div>
 
     <div id="boardwrap" class="board-frame side-river">
-      <div class="board-header">
-        <span id="boardbadge" class="board-badge">Side A · River</span>
-        <span id="emptybadge" class="board-empty">23 empty</span>
-      </div>
       <div id="myboard" class="board-canvas"></div>
       <div id="hovertip" class="hover-tip hidden"></div>
     </div>
@@ -90,7 +86,7 @@
     <div id="sanctuarybar" class="sanctuary-bar hidden"></div>
 
     <div class="section-head mycards-head">
-      <h2>Habitats <small id="slotmeta">4 free</small></h2>
+      <h2>Habitats</h2>
     </div>
     <div id="mycards" class="mycards-row"></div>
     <div id="mydone" class="done-strip"></div>
@@ -129,15 +125,15 @@
         <label class="field">
           <span>Players</span>
           <select id="optbots">
-            <option value="0">Solo (Official)</option>
-            <option value="1">2 Players (1 Bot)</option>
-            <option value="2" selected>3 Players (2 Bots)</option>
-            <option value="3">4 Players (3 Bots)</option>
+            <option value="0">Solo</option>
+            <option value="1">2 Players</option>
+            <option value="2" selected>3 Players</option>
+            <option value="3">4 Players</option>
           </select>
         </label>
 
         <label class="field" id="diffwrap">
-          <span>Bot Skill</span>
+          <span>Bots</span>
           <select id="optdiff">
             <option value="easy">Easy</option>
             <option value="normal" selected>Normal</option>
@@ -148,12 +144,12 @@
         <label class="field full">
           <span>Board</span>
           <select id="optboard">
-            <option value="river" selected>Side A · River (23)</option>
-            <option value="islands">Side B · Islands (23)</option>
-            <option value="plaza">Side C · Plaza (22)</option>
-            <option value="drylands">Side D · Drylands (23)</option>
-            <option value="valley">Grand Valley (25)</option>
-            <option value="archipelago">Meadow Isles (22)</option>
+            <option value="river" selected>River</option>
+            <option value="islands">Islands</option>
+            <option value="plaza">Plaza</option>
+            <option value="drylands">Drylands</option>
+            <option value="valley">Grand Valley</option>
+            <option value="archipelago">Meadow Isles</option>
           </select>
         </label>
       </div>
@@ -161,31 +157,19 @@
       <div class="toggle-group">
         <label class="check-card">
           <input type="checkbox" id="optspirits">
-          <div>
-            <strong>Nature's Spirits</strong>
-            <small>1 Spirit card per player with end-game bonus.</small>
-          </div>
+          <strong>Nature's Spirits</strong>
         </label>
         <label class="check-card">
           <input type="checkbox" id="optsanctuaries">
-          <div>
-            <strong>Sanctuaries</strong>
-            <small>4-token 2-color pillar &amp; final cube transfer.</small>
-          </div>
+          <strong>Sanctuaries</strong>
         </label>
         <label class="check-card">
           <input type="checkbox" id="optwhispers">
-          <div>
-            <strong>Whispers</strong>
-            <small>Shared-space Whisper cubes (2 alone / 5 shared).</small>
-          </div>
+          <strong>Whispers</strong>
         </label>
         <label class="check-card">
           <input type="checkbox" id="optmoon">
-          <div>
-            <strong>Moonlit Pack</strong>
-            <small>12 extra high-value animal cards.</small>
-          </div>
+          <strong>Moonlit</strong>
         </label>
       </div>
 

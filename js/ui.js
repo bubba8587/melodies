@@ -462,20 +462,17 @@
 
     const statusEl = $('status');
     statusEl.classList.toggle('final', !!st.endTriggered && !st.over);
-    statusEl.textContent = st.over
-      ? 'Game Over'
-      : `Round ${st.round} · ${st.current === 0 ? 'Your turn' : st.players[st.current].name}` +
-        (st.endTriggered ? ' · Final Round' : '');
+    if (st.over) statusEl.textContent = 'Game over';
+    else if (st.endTriggered) statusEl.textContent = st.current === 0 ? 'Final round' : `${st.players[st.current].name} (final round)`;
+    else if (st.current !== 0) statusEl.textContent = `${st.players[st.current].name}…`;
+    else statusEl.textContent = '';
 
-    $('pouchmeta').textContent = `${st.bag.length}` + (st.solo && st.discarded ? ` · -${st.discarded}` : '');
+    $('pouchmeta').textContent = `${st.bag.length}`;
     $('deckmeta').textContent = `${st.deck.length}`;
 
     const wrap = $('boardwrap');
     const frameCls = b.id === 'plaza' ? 'side-plaza' : (b.id === 'drylands' ? 'side-drylands' : (b.waterMode === 'islands' ? 'side-islands' : 'side-river'));
     wrap.className = 'board-frame ' + frameCls;
-    $('boardbadge').textContent = b.name;
-    const empty = E.emptyCells(me);
-    $('emptybadge').textContent = `${empty} empty`;
 
     const displayHTML = st.display.map((set, i) => set
       ? `<div class="set ${myTurn && st.turn.setIdx === null ? 'clickable' : ''}" data-set="${i}">${set.map((c) => tokenChip(c)).join('')}</div>`
@@ -509,11 +506,11 @@
       return cardHTML(c, 0, `data-market="${i}" data-cardid="${c.id}"`, canTake ? 'clickable' : '', discBtn);
     }).join('');
 
-    // Score Lens bar (clean color dots, zero emojis)
+    // Score Lens bar
     const sc = E.score(st, 0);
     const lensChip = (id, dotCls, label, val) =>
       `<span class="lens-chip ${activeLens === id ? 'active' : ''}" data-lens="${id}"><span class="sdot ${dotCls}"></span>${label} <b>${val}</b></span>`;
-    const waterLabel = b.waterMode === 'islands' ? `Islands (${sc.islandCount})` : `River (${sc.riverLen})`;
+    const waterLabel = b.waterMode === 'islands' ? 'Islands' : 'River';
     $('myscore').innerHTML =
       `<div class="score-total">${sc.total}</div>` +
       lensChip('tree', 'g', 'Trees', sc.tree) +
@@ -524,7 +521,7 @@
       `<span class="lens-chip" style="cursor:default"><span class="sdot a"></span>Animals <b>${sc.animals}</b></span>` +
       (st.opts.whispers ? `<span class="lens-chip" style="cursor:default"><span class="sdot wh"></span>Whispers <b>${sc.whispers}</b></span>` : '') +
       (me.sanctuary ? lensChip('sanctuary', 'sc', 'Sanctuary', sc.sanctuary) : '') +
-      (me.spirit ? `<span class="lens-chip" style="cursor:default" title="${me.spirit.text}"><span class="sdot sp"></span>Spirit <b>${me.spiritActivated ? sc.spirit : `0 (${sc.spiritPreview})`}</b></span>` : '');
+      (me.spirit ? `<span class="lens-chip" style="cursor:default" title="${me.spirit.text}"><span class="sdot sp"></span>Spirit <b>${me.spiritActivated ? sc.spirit : 0}</b></span>` : '');
 
     $('myboard').innerHTML = boardSVG(me, 35, true, activeLens);
     updateHoverTip();
@@ -533,7 +530,7 @@
     const hand = st.current === 0 ? st.turn.hand : [];
     $('hand').innerHTML = hand.length
       ? hand.map((c, i) => `<span class="handtok ${i === sel.hand && sel.cardSlot === null ? 'sel' : ''}" data-hand="${i}" title="${D.TOKENS[c].name}"><span class="keyhint">${i + 1}</span>${tokenChip(c, 'big')}</span>`).join('')
-      : `<span class="hint">${myTurn ? (E.mustTakeSet(st) ? 'Select a token trio' : 'Ready to end turn') : ''}</span>`;
+      : '';
 
     // Sanctuary Bar
     const sbar = $('sanctuarybar');
@@ -554,13 +551,9 @@
       const curColor = hand[sel.hand];
       const canStartNow = myTurn && me.sanctuaryCell === -1 && curColor && me.sanctuary.colors.includes(curColor);
       let rightAction = '';
-      if (done) {
-        rightAction = `<span class="meta-pill">Complete · +${sc.sanctuary}</span>`;
-      } else if (me.sanctuaryCell === -1) {
-        rightAction = `<button id="startsancbtn" ${canStartNow ? '' : 'disabled'}>${sel.placeSanctuary ? 'Cancel' : 'Start Pillar'}</button>`;
-      } else {
-        rightAction = `<span class="meta-pill">${stStr.length}/4</span>`;
-      }
+      if (done) rightAction = `<span class="meta-pill">Complete</span>`;
+      else if (me.sanctuaryCell === -1) rightAction = `<button id="startsancbtn" ${canStartNow ? '' : 'disabled'}>${sel.placeSanctuary ? 'Cancel' : 'Start'}</button>`;
+      else rightAction = `<span class="meta-pill">${stStr.length}/4</span>`;
       sbar.innerHTML = `<div class="sanc-info"><b>${me.sanctuary.name}</b><span class="sanc-dots">${dots}</span></div>${rightAction}`;
     } else {
       sbar.classList.add('hidden');
@@ -568,7 +561,6 @@
 
     // Active habitat cards
     const freeSlots = E.MAX_CARDS - me.cards.length;
-    $('slotmeta').textContent = `${freeSlots} free`;
 
     let cardsHTML = me.cards.map((e, i) => {
       const ready = myTurn && E.nestCells(st, 0, i).length > 0;
