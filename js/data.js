@@ -49,9 +49,9 @@
     return out;
   }
 
-  function board39() {
+  function board60() {
     const out = [];
-    const widths = [7, 6, 7, 6, 7, 6];
+    const widths = [9, 8, 9, 8, 9, 8, 9];
     for (let r = 0; r < widths.length; r++) {
       const w = widths[r];
       const qStart = -Math.floor(r / 2);
@@ -95,9 +95,9 @@
       name: 'River (Large)',
       shortName: 'River (Large)',
       waterMode: 'river',
-      bagScale: 1.7,
-      desc: '39 spaces · Expanded river board with a scaled 204-token pouch.',
-      cells: board39(),
+      bagScale: 2.6,
+      desc: '60 spaces · Sprawling river board with a scaled 312-token pouch.',
+      cells: board60(),
       endAt: 2,
     },
     islands: {

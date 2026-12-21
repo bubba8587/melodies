@@ -142,9 +142,9 @@ console.log('✓ All Melodies unit assertions & 45 portrait checks passed!');
   assert(roundtrip.daily === '2026-12-21', 'serialize/deserialize should preserve daily tag');
 
   const lg = E.newGame({ bots: 1, board: 'river_large' });
-  assert(E.board(lg).n === 39, 'river_large should have 39 spaces');
+  assert(E.board(lg).n === 60, 'river_large should have 60 spaces');
   const lgTokens = lg.bag.length + lg.display.reduce((a, s) => a + s.length, 0);
-  assert(lgTokens === 204, `river_large should scale bag to 204 tokens (got ${lgTokens})`);
+  assert(lgTokens === 312, `river_large should scale bag to 312 tokens (got ${lgTokens})`);
 }
 
 const games = +process.argv[2] || 6;
