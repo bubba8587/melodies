@@ -127,6 +127,21 @@ assert.strictEqual(restored.players[0].whispers[0].name, 'Mist Whisper');
 console.log('✓ All Melodies unit assertions & 45 portrait checks passed!');
 
 // 9. Full headless simulations across all boards & optional modules
+// Seeded Daily determinism & serialization
+{
+  const cfg = E.dailyConfig('2026-12-21');
+  const d1 = E.newGame(cfg);
+  const d2 = E.newGame(E.dailyConfig('2026-12-21'));
+  assert(d1.daily === '2026-12-21', 'daily tag should be set');
+  assert(JSON.stringify(d1.bag) === JSON.stringify(d2.bag), 'daily bag should be deterministic');
+  assert(JSON.stringify(d1.display) === JSON.stringify(d2.display), 'daily display should be deterministic');
+  assert(JSON.stringify(d1.market.map(c => c.id)) === JSON.stringify(d2.market.map(c => c.id)), 'daily market should be deterministic');
+  const d3 = E.newGame(E.dailyConfig('2026-12-22'));
+  assert(JSON.stringify(d1.bag) !== JSON.stringify(d3.bag), 'different dates should yield different bags');
+  const roundtrip = E.deserialize(E.serialize(d1));
+  assert(roundtrip.daily === '2026-12-21', 'serialize/deserialize should preserve daily tag');
+}
+
 const games = +process.argv[2] || 6;
 const t0 = Date.now();
 const boardIds = ['river', 'islands', 'plaza', 'drylands', 'valley', 'archipelago'];

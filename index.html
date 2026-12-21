@@ -182,9 +182,12 @@
         </label>
       </div>
 
-      <div class="modal-actions">
-        <button id="cancelsetup" class="hidden">Cancel</button>
-        <button id="start" class="primary big-btn">Start</button>
+      <div class="modal-actions setup-actions">
+        <button id="dailybtn" class="daily-btn">Daily</button>
+        <div class="btns">
+          <button id="cancelsetup" class="hidden">Cancel</button>
+          <button id="start" class="primary big-btn">Start</button>
+        </div>
       </div>
     </div>
   </div>
@@ -216,11 +219,19 @@
   </div>
 </div>
 
+<!-- CARD INSPECT MODAL -->
+<div id="inspectmodal" class="modal hidden" data-dismiss="1">
+  <div class="mbox inspect-box">
+    <div id="inspectbody"></div>
+  </div>
+</div>
+
 <!-- END-GAME MODAL -->
 <div id="endmodal" class="modal hidden">
   <div class="mbox end-box">
     <div id="endbody"></div>
     <div class="modal-actions">
+      <button id="copyscore">Copy</button>
       <button id="closeend">View Boards</button>
       <button id="again" class="primary">Play Again</button>
     </div>

@@ -12,11 +12,23 @@
   let activeLens = null;
   let hoverCard = null;
   let hoverCell = null;
+  let anim = { cell: -1, kind: null };
   let busy = false;
   let fastBots = false;
   let recordedEnd = false;
 
   const $ = (id) => document.getElementById(id);
+
+  function flashDelta(delta, extra) {
+    if (!delta && !extra) return;
+    const wrap = $('boardwrap');
+    if (!wrap) return;
+    const el = document.createElement('div');
+    el.className = 'score-float';
+    el.textContent = extra ? `${delta > 0 ? '+' + delta + ' · ' : ''}${extra}` : `+${delta}`;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 800);
+  }
 
   // ---------- 2.5D SVG Geometry & Icons ----------
   function hexPts(x, y, s) {
@@ -134,7 +146,8 @@
       const c = tokens[i];
       const ty = y - s * 0.08 - i * lift;
       const isTop = i === tokens.length - 1;
-      out += woodenDiscSVG(x, ty, s * 0.72, c === '*' ? 'K' : c, isTop, c === '*');
+      const disc = woodenDiscSVG(x, ty, s * 0.72, c === '*' ? 'K' : c, isTop, c === '*');
+      out += (isTop && opts.animToken) ? `<g class="anim-drop">${disc}</g>` : disc;
     }
 
     if (opts.ghost) {
@@ -153,14 +166,15 @@
     }
 
     const topY = y - s * 0.08 - Math.max(0, tokens.length - 1) * lift - s * 0.14;
+    let cubeSVG = '';
     if (opts.cap && opts.whisper) {
-      out += cubeCapSVG(x - s * 0.22, topY, s, opts.cap, 'dual');
-      out += cubeCapSVG(x + s * 0.22, topY, s, opts.whisper, 'whisper');
+      cubeSVG = cubeCapSVG(x - s * 0.22, topY, s, opts.cap, 'dual') + cubeCapSVG(x + s * 0.22, topY, s, opts.whisper, 'whisper');
     } else if (opts.cap) {
-      out += cubeCapSVG(x, topY, s, opts.cap, opts.cap.spirit ? 'spirit' : 'animal');
+      cubeSVG = cubeCapSVG(x, topY, s, opts.cap, opts.cap.spirit ? 'spirit' : 'animal');
     } else if (opts.whisper) {
-      out += cubeCapSVG(x, topY, s, opts.whisper, 'whisper');
+      cubeSVG = cubeCapSVG(x, topY, s, opts.whisper, 'whisper');
     }
+    if (cubeSVG) out += opts.animCube ? `<g class="anim-cube">${cubeSVG}</g>` : cubeSVG;
 
     if (opts.nest) {
       const ty = y - s * 0.08 - Math.max(0, tokens.length - 1) * lift;
@@ -273,6 +287,8 @@
           islandColor: islandColorMap[i] || null,
           isDry: isDryUnirrigated,
           isSanctuary: isSancCell,
+          animToken: interactive && anim.cell === i && anim.kind === 'token',
+          animCube: interactive && anim.cell === i && anim.kind === 'cube',
         }) + '</g>';
     }
 
@@ -497,6 +513,7 @@
       (me.spirit ? `<span class="lens-chip" style="cursor:default" title="${me.spirit.text}"><span class="sdot sp"></span><span class="lens-lbl">Spirit</span> <b>${me.spiritActivated ? sc.spirit : 0}</b></span>` : '');
 
     $('myboard').innerHTML = boardSVG(me, 35, true, activeLens);
+    anim = { cell: -1, kind: null };
     updateHoverTip();
 
     // Hand tray
@@ -611,7 +628,8 @@
     let headline = '';
     if (st.solo) {
       const suns = D.soloSuns(rows[0].s.total, st.boardId, !!st.opts.spirits);
-      headline = `<h2>${rows[0].s.total} pts</h2>
+      const prefix = st.daily ? `Daily ${st.daily} · ` : '';
+      headline = `<h2>${prefix}${rows[0].s.total} pts</h2>
         <div class="solo-suns" style="text-align:center">${sunsHTML(suns)} <span class="muted">(${suns} Sun${suns === 1 ? '' : 's'})</span></div>`;
     } else {
       const won = rows[0].p.human;
@@ -796,27 +814,48 @@
         FX.draft(); sel.hand = 0; sel.cardSlot = null; sel.placeSanctuary = false; saveGame();
       }
     } else if ((n = el('[data-market]'))) {
-      if (E.takeCard(st, +n.dataset.market)) { FX.card(); saveGame(); }
+      const mi = +n.dataset.market;
+      if (E.takeCard(st, mi)) {
+        FX.card(); saveGame();
+      } else if (st.market[mi]) {
+        $('inspectbody').innerHTML = cardHTML(st.market[mi], 0, '', '');
+        $('inspectmodal').classList.remove('hidden');
+        return;
+      }
     } else if ((n = el('[data-hand]'))) {
       sel.hand = +n.dataset.hand; sel.cardSlot = null; sel.placeSanctuary = false;
     } else if ((n = el('[data-slot]'))) {
       const s = +n.dataset.slot;
+      const e = st.players[0].cards[s];
+      if (e && E.nestCells(st, 0, s).length === 0) {
+        $('inspectbody').innerHTML = cardHTML(e.card, e.placed, '', '');
+        $('inspectmodal').classList.remove('hidden');
+        return;
+      }
       sel.cardSlot = sel.cardSlot === s ? null : s;
       sel.placeSanctuary = false;
     } else if ((n = el('[data-cell]'))) {
       const cell = +n.dataset.cell;
       if (sel.cardSlot !== null) {
+        const before = E.score(st, 0).total;
         const cardBefore = st.players[0].cards[sel.cardSlot];
         const wasSpirit = cardBefore && cardBefore.card.isSpirit;
         const willComplete = cardBefore && (cardBefore.placed + 1 >= cardBefore.card.pts.length);
         if (E.placeCube(st, sel.cardSlot, cell)) {
+          anim = { cell, kind: 'cube' };
+          const delta = E.score(st, 0).total - before;
+          flashDelta(delta, willComplete ? `${cardBefore.card.name} complete` : '');
           if (willComplete) FX.complete();
           else FX.cube(wasSpirit);
           if (!st.players[0].cards[sel.cardSlot] || !E.nestCells(st, 0, sel.cardSlot).length) sel.cardSlot = null;
           saveGame();
         }
       } else if (st.turn.hand.length) {
+        const before = E.score(st, 0).total;
         if (E.placeToken(st, sel.hand, cell, sel.placeSanctuary)) {
+          anim = { cell, kind: 'token' };
+          const delta = E.score(st, 0).total - before;
+          if (delta > 0) flashDelta(delta, '');
           FX.place(st.players[0].stacks[cell].length);
           sel.placeSanctuary = false;
           sel.hand = Math.min(sel.hand, st.turn.hand.length - 1);
@@ -943,6 +982,25 @@
       } catch (_) {}
     };
 
+    $('dailybtn').onclick = () => newGame(E.dailyConfig());
+    $('copyscore').onclick = () => {
+      if (!st) return;
+      const sc = E.score(st, 0);
+      const b = E.board(st);
+      const parts = [st.daily ? `Melodies Daily ${st.daily}` : 'Melodies', b.shortName, `${sc.total} pts`];
+      if (st.solo) {
+        const suns = D.soloSuns(sc.total, st.boardId, !!st.opts.spirits);
+        parts.push(`${suns} Sun${suns === 1 ? '' : 's'}`);
+      }
+      const txt = parts.join(' · ');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          $('copyscore').textContent = 'Copied';
+          setTimeout(() => { $('copyscore').textContent = 'Copy'; }, 1400);
+        }).catch(() => {});
+      }
+    };
+
     $('start').onclick = () => newGame({
       bots: +$('optbots').value,
       difficulty: $('optdiff').value,
@@ -956,7 +1014,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         sel.cardSlot = null; sel.placeSanctuary = false; activeLens = null;
-        ['rulesmodal', 'statsmodal', 'peekmodal'].forEach((id) => $(id).classList.add('hidden'));
+        ['rulesmodal', 'statsmodal', 'peekmodal', 'inspectmodal'].forEach((id) => $(id).classList.add('hidden'));
         if (st) render();
         return;
       }

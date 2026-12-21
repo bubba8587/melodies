@@ -1005,6 +1005,68 @@ g.clickable:hover .cell-base.legal { fill: #ccece2; stroke-width: 3; }
 .dot.k { background: #d15a47; }
 code { background: var(--bg-warm); padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
 
+/* ---------- TACTILE ANIMATIONS & INSPECT MODAL ---------- */
+@keyframes tokDrop {
+  0%   { transform: translateY(-10px); opacity: 0.35; }
+  70%  { transform: translateY(1.5px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes cubePop {
+  0%   { transform: translateY(-12px) scale(0.72); opacity: 0.2; }
+  65%  { transform: translateY(1px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes floatDelta {
+  0%   { transform: translate(-50%, 6px) scale(0.9); opacity: 0; }
+  18%  { transform: translate(-50%, 0) scale(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -26px) scale(1); opacity: 0; }
+}
+
+.anim-drop { animation: tokDrop 190ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-cube { animation: cubePop 250ms cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+
+.score-float {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(39, 55, 50, 0.92);
+  color: #a3f0b0;
+  box-shadow: var(--shadow-md);
+  animation: floatDelta 780ms ease-out forwards;
+}
+
+.setup-actions { justify-content: space-between; align-items: center; }
+.daily-btn {
+  background: linear-gradient(180deg, #f6e7c6 0%, #ead3a1 100%);
+  border-color: #c9a75c;
+  color: #4f3a0e;
+  padding: 9px 14px;
+}
+.daily-btn:hover { background: linear-gradient(180deg, #faefd6 0%, #f0dca9 100%); border-color: #a68334; }
+
+.inspect-box {
+  max-width: 280px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.inspect-box .card { border: none; border-radius: 0; box-shadow: none; }
+.inspect-box .card-art { height: 148px !important; padding: 10px 12px !important; }
+.inspect-box .card-title { font-size: 18px !important; }
+.inspect-box .card-body { padding: 12px 14px 16px !important; gap: 10px !important; }
+.inspect-box .pattern { height: 96px !important; }
+.inspect-box .track { gap: 6px !important; }
+.inspect-box .pt { min-width: 28px !important; height: 26px !important; font-size: 13px !important; border-radius: 7px !important; }
+.inspect-box .spirit-rule { font-size: 12.5px !important; padding: 8px 10px !important; }
+
 /* ---------- TOUCH & INTERACTION POLISH ---------- */
 button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   touch-action: manipulation;

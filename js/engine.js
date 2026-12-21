@@ -5,12 +5,51 @@
   const DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
   const MAX_CARDS = 4;
 
-  function shuffle(a) {
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function makeRng(seed) {
+    if (!seed) return Math.random;
+    let a = typeof seed === 'number' ? (seed >>> 0) : hashSeed(String(seed));
+    return function () {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(a, rng) {
+    const r = rng || Math.random;
     for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(r() * (i + 1));
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
+  }
+
+  function dailyConfig(dateStr) {
+    const d = dateStr || new Date().toISOString().slice(0, 10);
+    const boards = ['river', 'islands', 'plaza', 'drylands'];
+    const idx = hashSeed('board:' + d) % boards.length;
+    return {
+      bots: 0,
+      difficulty: 'normal',
+      board: boards[idx],
+      moonlit: false,
+      spirits: (hashSeed('sp:' + d) % 3) === 0,
+      sanctuaries: false,
+      whispers: false,
+      daily: d,
+      seed: 'melodies-daily-' + d,
+    };
   }
 
   // Lookup maps for serialization
@@ -336,16 +375,18 @@
     opts = Object.assign({
       bots: 2, difficulty: 'normal', board: 'river',
       moonlit: false, spirits: false, sanctuaries: false, whispers: false,
+      seed: null, daily: null,
     }, opts);
+    const rng = makeRng(opts.seed);
     const isSolo = opts.bots === 0;
     const board = getBoard(opts.board);
     const bag = [];
     for (const [c, n] of Object.entries(D.BAG)) for (let i = 0; i < n; i++) bag.push(c);
-    shuffle(bag);
+    shuffle(bag, rng);
 
     let deckCards = D.CREATURES.filter((c) => c.set === 'base' || (opts.moonlit && c.set === 'moon')).slice();
     if (opts.whispers) deckCards = deckCards.concat(D.WHISPERS.slice());
-    const deck = shuffle(deckCards);
+    const deck = shuffle(deckCards, rng);
 
     const names = ['You', 'Wren', 'Juniper', 'Basil'];
     const players = [];
@@ -373,18 +414,18 @@
     const marketSize = isSolo ? 3 : 5;
 
     const st = {
-      opts, solo: isSolo, boardId: board.id,
+      opts, solo: isSolo, daily: opts.daily || null, boardId: board.id,
       displaySlots, marketSize, players, bag, discarded: 0, deck,
       display: [], market: [], current: 0, round: 1,
       turn: null, endTriggered: false, over: false, log: [],
     };
 
     if (opts.spirits) {
-      const sp = shuffle(D.SPIRITS.slice());
+      const sp = shuffle(D.SPIRITS.slice(), rng);
       players.forEach((p, i) => { p.spiritChoices = [sp[2 * i], sp[2 * i + 1]]; });
     }
     if (opts.sanctuaries) {
-      const sc = shuffle(D.SANCTUARIES.slice());
+      const sc = shuffle(D.SANCTUARIES.slice(), rng);
       players.forEach((p, i) => { p.sanctuaryChoices = [sc[(2 * i) % sc.length], sc[(2 * i + 1) % sc.length]]; });
     }
 
@@ -693,7 +734,7 @@
     if (!st) return null;
     return JSON.stringify({
       v: 3,
-      opts: st.opts, solo: st.solo, boardId: st.boardId,
+      opts: st.opts, solo: st.solo, daily: st.daily || null, boardId: st.boardId,
       displaySlots: st.displaySlots, marketSize: st.marketSize,
       bag: st.bag, discarded: st.discarded,
       deck: st.deck.map((c) => c.id),
@@ -734,7 +775,7 @@
       const raw = JSON.parse(str);
       if (!raw || raw.v !== 3) return null;
       return {
-        opts: raw.opts, solo: raw.solo, boardId: raw.boardId,
+        opts: raw.opts, solo: raw.solo, daily: raw.daily || null, boardId: raw.boardId,
         displaySlots: raw.displaySlots, marketSize: raw.marketSize,
         bag: raw.bag, discarded: raw.discarded || 0,
         deck: raw.deck.map((id) => CARD_BY_ID[id]).filter(Boolean),
@@ -778,7 +819,7 @@
     DIRS, MAX_CARDS, getBoard, board, cardPlacements, canStack, canStackSanctuary, isSanctuaryDone,
     isBuilding, isMountain, isTree, top, matchStack, canReachTarget,
     riverValue, longestRiver, terrainScoreDetailed, scoreRaw,
-    newGame, legalCells, takeSet, placeToken, takeCard, discardMarketCard,
+    newGame, dailyConfig, makeRng, legalCells, takeSet, placeToken, takeCard, discardMarketCard,
     placeCube, nestOK, nestCells, matchingPlacements, canFreeToSanctuary, freeAnimalToSanctuary,
     undo, canEndTurn, mustTakeSet, endTurn, score, chooseSpirit, chooseSanctuary,
     emptyCells, cardPoints, cubeCount, shuffle, log, serialize, deserialize,
