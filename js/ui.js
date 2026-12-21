@@ -734,8 +734,8 @@
     busy = false;
     recordedEnd = false;
     st.players.slice(1).forEach((p, i) => {
-      if (p.spiritChoices) E.chooseSpirit(st, i + 1, Math.random() < 0.5 ? 0 : 1);
-      if (p.sanctuaryChoices) E.chooseSanctuary(st, i + 1, Math.random() < 0.5 ? 0 : 1);
+      if (p.spiritChoices) E.chooseSpirit(st, i + 1, AI.pickSpirit(st, i + 1));
+      if (p.sanctuaryChoices) E.chooseSanctuary(st, i + 1, AI.pickSanctuary(st, i + 1));
     });
     $('endmodal').classList.add('hidden');
     $('setupmodal').classList.add('hidden');
