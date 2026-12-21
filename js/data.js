@@ -161,49 +161,41 @@
     };
   }
 
-  // 32 Base Animal Cards + 12 Moonlit Cards — all 44 have individual watercolor portraits!
+  // 32 Base Animal Cards + 12 Moonlit Cards — all 44 have individual watercolor portraits
   const CREATURES = [
-    // Water & Wetlands
-    C('Flamingo',   '🦩', [4, 9, 15],     [[0, 0, 'W'], [1, 0, 'W'], [0, 1, 'Y']]),
-    C('Frog',       '🐸', [2, 5, 9, 13],  [[0, 0, 'W'], [1, 0, 'G']]),
-    C('Otter',      '🦦', [4, 9, 15],     [[0, 0, 'W'], [1, 0, 'W'], [0, 1, 'W']]),
-    C('Kingfisher', '🐦', [4, 9, 14],     [[0, 0, 'G', 2], [1, 0, 'W'], [1, -1, 'W']]),
-    C('Duck',       '🦆', [3, 6, 10, 15], [[0, 0, 'W'], [1, 0, 'W'], [2, 0, 'G']]),
-    C('Alligator',  '🐊', [5, 11, 18],    [[0, 0, 'W'], [1, 0, 'W'], [2, 0, 'W'], [1, -1, 'G']]),
-    C('Penguin',    '🐧', [4, 9, 15],     [[0, 0, 'R'], [1, 0, 'W'], [0, 1, 'W']]),
-    C('Ray',        '🦈', [5, 11],        [[0, 0, 'W'], [1, 0, 'W'], [-1, 0, 'W'], [0, 1, 'W']]),
-
-    // Fields & Plains
-    C('Bee',        '🐝', [3, 6, 10, 15], [[0, 0, 'Y'], [1, 0, 'Y'], [2, 0, 'Y']]),
-    C('Ladybug',    '🐞', [3, 7, 12],     [[0, 0, 'Y'], [1, 0, 'G'], [0, 1, 'Y']]),
-    C('Rabbit',     '🐇', [3, 7, 11],     [[0, 0, 'Y'], [1, 0, 'G'], [-1, 0, 'Y']]),
-    C('Meerkat',    '🐿️', [4, 8, 13],     [[0, 0, 'Y'], [1, 0, 'Y'], [1, -1, 'R']]),
-    C('Peacock',    '🦚', [5, 11, 18],    [[0, 0, 'Y'], [1, 0, 'K', 2], [-1, 0, 'G']]),
-    C('Fox',        '🦊', [4, 8, 13],     [[0, 0, 'Y'], [1, 0, 'G', 2], [0, 1, 'G']]),
-
-    // Forests & Groves
-    C('Squirrel',   '🐿️', [3, 7, 12],     [[0, 0, 'G', 2], [1, 0, 'G']]),
-    C('Owl',        '🦉', [5, 11, 18],    [[0, 0, 'G', 3], [1, 0, 'G', 2]]),
-    C('Deer',       '🦌', [4, 9, 15],     [[0, 0, 'G', 2], [1, 0, 'Y'], [0, 1, 'Y']]),
-    C('Boar',       '🐗', [4, 8, 13],     [[0, 0, 'G'], [1, 0, 'G', 2], [-1, 0, 'G']]),
-    C('Koala',      '🐨', [6, 13],        [[0, 0, 'G', 3], [1, 0, 'G', 3]]),
-    C('Macaque',    '🐒', [5, 11, 18],    [[0, 0, 'G', 3], [1, 0, 'R', 2]]),
-    C('Hedgehog',   '🦔', [3, 6, 10, 14], [[0, 0, 'G'], [1, 0, 'Y']]),
-    C('Wolf',       '🐺', [5, 11, 18],    [[0, 0, 'G', 2], [1, 0, 'R', 2], [0, 1, 'W']]),
-
-    // Mountains & Peaks
-    C('Bear',       '🐻', [6, 13],        [[0, 0, 'R', 2], [1, 0, 'G', 2], [-1, 0, 'W']]),
-    C('Eagle',      '🦅', [5, 11, 18],    [[0, 0, 'R', 3], [1, 0, 'R', 2]]),
-    C('Puma',       '🐆', [4, 9, 15],     [[0, 0, 'R', 2], [1, 0, 'R'], [0, 1, 'Y']]),
-    C('Marmot',     '🦫', [3, 7, 12],     [[0, 0, 'R', 2], [1, 0, 'R']]),
-    C('Goat',       '🐐', [5, 11],        [[0, 0, 'R', 3], [1, 0, 'G']]),
-
-    // Villages & Buildings
-    C('Cat',        '🐈', [3, 7, 12],     [[0, 0, 'K', 2], [1, 0, 'G']]),
-    C('Crow',       '🐦‍⬛', [4, 9, 15],   [[0, 0, 'K', 2], [1, 0, 'K', 2]]),
-    C('Mouse',      '🐁', [3, 6, 10, 14], [[0, 0, 'K', 2], [1, 0, 'Y']]),
-    C('Stork',      '🦢', [4, 9, 15],     [[0, 0, 'K', 2], [1, 0, 'W']]),
-    C('Raccoon',    '🦝', [5, 11, 18],    [[0, 0, 'K', 2], [1, 0, 'G', 2], [0, 1, 'W']]),
+    // 32 Base Cards (balanced tabletop patterns & point tracks)
+    C('Alligator',  '🐊', [4, 9, 15],         [[0, 0, 'W'], [1, 0, 'W'], [2, 0, 'G', 3]]),
+    C('Ray',        '🦈', [4, 10, 16],        [[0, 0, 'W'], [1, 0, 'R'], [0, 1, 'R']]),
+    C('Boar',       '🐗', [3, 6, 10, 16],     [[0, 0, 'W'], [1, 0, 'R', 3]]),
+    C('Otter',      '🦦', [5, 10, 16],        [[0, 0, 'W'], [1, 0, 'G'], [2, 0, 'G']]),
+    C('Frog',       '🐸', [2, 4, 6, 10, 15],  [[0, 0, 'W'], [1, 0, 'G']]),
+    C('Duck',       '🦆', [2, 4, 8, 13],      [[0, 0, 'W'], [1, 0, 'K', 2]]),
+    C('Flamingo',   '🦩', [4, 10, 16],        [[0, 0, 'W'], [1, 0, 'Y'], [0, 1, 'Y']]),
+    C('Marmot',     '🦫', [5, 10, 16],        [[0, 0, 'K', 2], [1, 0, 'Y'], [2, 0, 'Y']]),
+    C('Mouse',      '🐁', [5, 10, 17],        [[0, 0, 'K', 2], [0, 1, 'Y'], [-1, 0, 'Y']]),
+    C('Peacock',    '🦚', [5, 10, 17],        [[0, 0, 'K', 2], [0, 1, 'W'], [-1, 0, 'W']]),
+    C('Squirrel',   '🐿️', [4, 9, 15],         [[0, 0, 'K', 2], [1, 0, 'G', 3]]),
+    C('Hedgehog',   '🦔', [5, 12],            [[0, 0, 'K', 2], [1, 0, 'G', 2], [0, 1, 'G', 2]]),
+    C('Bee',        '🐝', [8, 18],            [[0, 0, 'G', 2], [0, 1, 'Y'], [-1, 1, 'Y'], [-1, 0, 'Y']]),
+    C('Bear',       '🐻', [5, 11],            [[0, 0, 'G'], [1, 0, 'R', 2], [0, 1, 'R', 2]]),
+    C('Rabbit',     '🐇', [5, 10, 17],        [[0, 0, 'G'], [1, 0, 'G'], [2, 0, 'K', 2]]),
+    C('Macaque',    '🐒', [4, 9, 14],         [[0, 0, 'G', 2], [1, 0, 'W'], [0, 1, 'W']]),
+    C('Cat',        '🐈', [4, 8, 13],         [[0, 0, 'G', 2], [1, 0, 'K', 2]]),
+    C('Koala',      '🐨', [3, 6, 10, 15],     [[0, 0, 'G', 2], [1, 0, 'G']]),
+    C('Wolf',       '🐺', [4, 10, 16],        [[0, 0, 'G', 3], [1, 0, 'Y'], [0, 1, 'Y']]),
+    C('Kingfisher', '🐦', [5, 11, 18],        [[0, 0, 'G', 3], [0, 1, 'W'], [-1, 0, 'W']]),
+    C('Penguin',    '🐧', [4, 10, 16],        [[0, 0, 'R'], [0, 1, 'W'], [-1, 0, 'W']]),
+    C('Owl',        '🦉', [3, 6, 10, 15],     [[0, 0, 'R'], [1, 0, 'G', 3]]),
+    C('Fox',        '🦊', [4, 9, 16],         [[0, 0, 'R'], [1, 0, 'R'], [2, 0, 'Y']]),
+    C('Goat',       '🐐', [5, 11],            [[0, 0, 'R', 2], [1, 0, 'W'], [0, 1, 'W']]),
+    C('Eagle',      '🦅', [5, 11],            [[0, 0, 'R', 3], [1, 0, 'Y']]),
+    C('Meerkat',    '🐿️', [2, 5, 9, 14],      [[0, 0, 'R'], [1, 0, 'Y']]),
+    C('Crow',       '🐦‍⬛', [4, 9],             [[0, 0, 'Y'], [0, 1, 'K', 2], [-1, 0, 'K', 2]]),
+    C('Deer',       '🦌', [5, 12],            [[0, 0, 'Y'], [1, 0, 'Y'], [2, 0, 'R', 2]]),
+    C('Stork',      '🦢', [5, 10, 17],        [[0, 0, 'Y'], [0, 1, 'G', 2], [-1, 0, 'G', 2]]),
+    C('Raccoon',    '🦝', [6, 12],            [[0, 0, 'Y'], [0, 1, 'W'], [-1, 1, 'W'], [-1, 0, 'W']]),
+    C('Ladybug',    '🐞', [2, 5, 8, 12, 17],  [[0, 0, 'Y'], [1, 0, 'G']]),
+    C('Puma',       '🐆', [5, 11],            [[0, 0, 'Y'], [1, 0, 'G', 2], [2, 0, 'G', 2]]),
 
     // Moonlit Expansion (12 extra creatures)
     C('Snow Owl',   '🦉', [7, 15],        [[0, 0, 'R', 3], [1, 0, 'R', 3], [0, 1, 'G', 2]], 'moon'),
@@ -251,7 +243,7 @@
     W('Lantern Whisper',2, [[0, 0, 'K', 2], [1, 0, 'Y']]),
   ];
 
-  // Authentic Nature's Spirits (10 Spirits)
+  // Nature's Spirits (10 Spirits)
   function S(id, name, emoji, text, cells, scoreFn) {
     return {
       id: 'sp_' + id,
@@ -269,55 +261,55 @@
   }
 
   const SPIRITS = [
-    S('butterfly', 'Butterfly Spirit', '🦋',
-      '+5 pts per Field group (including single Yellow tokens!).',
-      [[0, 0, 'Y'], [1, 0, 'Y'], [0, 1, 'G']],
-      (x) => 5 * x.yellowGroups.length),
-
-    S('dragonfly', 'Dragonfly Spirit', '🪲',
+    S('lion', 'Sun Lion Spirit', '🦁',
       '+2 pts per Field of size 1–2, or +10 pts per Field of size 3+.',
-      [[0, 0, 'Y'], [1, 0, 'W'], [0, 1, 'Y']],
+      [[0, 0, 'Y'], [1, 0, 'G', 2], [-1, 0, 'Y']],
       (x) => x.yellowGroups.reduce((a, g) => a + (g.length >= 3 ? 10 : 2), 0)),
+
+    S('butterfly', 'Butterfly Spirit', '🦋',
+      '+5 pts per Field group (including single Yellow tokens).',
+      [[0, 0, 'Y'], [1, 0, 'W'], [0, 1, 'W'], [1, 1, 'Y']],
+      (x) => 5 * x.yellowGroups.length),
 
     S('stag', 'Stag Spirit', '🦌',
       '+4 pts per Tree of height 2 or 3.',
-      [[0, 0, 'G', 2], [1, 0, 'G', 2]],
+      [[0, 0, 'G', 2], [1, 0, 'G', 3], [-1, 0, 'G']],
       (x) => 4 * x.count((s) => s === 'TG' || s === 'TTG')),
 
     S('owl_sp', 'Woodland Owl Spirit', '🦉',
       '+3 pts per Tree of height 1–2, +1 pt per Tree of height 3.',
-      [[0, 0, 'G', 3], [1, 0, 'G']],
+      [[0, 0, 'G', 3], [1, 0, 'G'], [0, 1, 'G']],
       (x) => 3 * x.count((s) => s === 'G' || s === 'TG') + x.count((s) => s === 'TTG')),
 
     S('cat_sp', 'Hearth Cat Spirit', '🐈',
       '+4 pts per connected group of Buildings (including singletons).',
-      [[0, 0, 'K', 2], [1, 0, 'Y'], [0, 1, 'G']],
+      [[0, 0, 'K', 2], [1, 0, 'G'], [2, 0, 'K', 2]],
       (x) => 4 * x.buildingGroups.length),
 
     S('stork_sp', 'Village Stork Spirit', '🦢',
       '+6 pts per connected group of 2+ Buildings.',
-      [[0, 0, 'K', 2], [1, 0, 'K', 2]],
+      [[0, 0, 'K', 2], [1, 0, 'K', 2], [2, 0, 'Y']],
       (x) => 6 * x.buildingGroups.filter((g) => g.length >= 2).length),
 
-    S('lion', 'Mountain Lion Spirit', '🦁',
-      '+4 pts per Mountain of height 2 or 3 (even isolated!).',
-      [[0, 0, 'R', 2], [1, 0, 'R', 2]],
+    S('ram', 'Alpine Ram Spirit', '🐏',
+      '+4 pts per Mountain of height 2 or 3 (even isolated).',
+      [[0, 0, 'R', 3], [1, 0, 'R', 2]],
       (x) => 4 * x.count((s) => s === 'RR' || s === 'RRR')),
 
-    S('ram', 'Alpine Ram Spirit', '🐏',
-      '+3 pts per Mountain of height 1–2, +1 pt per height 3 (even isolated!).',
-      [[0, 0, 'R', 3], [1, 0, 'R']],
+    S('marmot_sp', 'Alpine Marmot Spirit', '🦫',
+      '+3 pts per Mountain of height 1–2, +1 pt per height 3 (even isolated).',
+      [[0, 0, 'R', 2], [0, 1, 'R'], [-1, 0, 'R']],
       (x) => 3 * x.count((s) => s === 'R' || s === 'RR') + x.count((s) => s === 'RRR')),
+
+    S('dragonfly', 'Dragonfly Spirit', '🪲',
+      '+7 pts per connected group of 2+ Water tokens.',
+      [[0, 0, 'W'], [1, 0, 'G', 2], [-1, 0, 'G', 2]],
+      (x) => 7 * x.waterGroups.filter((g) => g.length >= 2).length),
 
     S('turtle', 'River Turtle Spirit', '🐢',
       '+2 pts per Water token on your board.',
-      [[0, 0, 'W'], [1, 0, 'W'], [0, 1, 'R']],
+      [[0, 0, 'W'], [1, 0, 'R', 2], [-1, 0, 'W']],
       (x) => 2 * x.count((s) => s === 'W')),
-
-    S('whale', 'Ocean Spirit', '🐋',
-      '+7 pts per connected group of 2+ Water tokens.',
-      [[0, 0, 'W'], [1, 0, 'W'], [2, 0, 'W']],
-      (x) => 7 * x.waterGroups.filter((g) => g.length >= 2).length),
   ];
 
   // Sanctuaries Module (6 two-color 4-token Sanctuary Pillars)
