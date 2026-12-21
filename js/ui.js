@@ -734,6 +734,18 @@
     const el = (q) => ev.target.closest(q);
     let n;
 
+    if ((n = el('[data-close]'))) {
+      const m = $(n.dataset.close);
+      if (m) m.classList.add('hidden');
+      return;
+    }
+    if (ev.target.classList && ev.target.classList.contains('modal')) {
+      if (ev.target.dataset.dismiss || (ev.target.id === 'setupmodal' && st) || ev.target.id === 'endmodal') {
+        ev.target.classList.add('hidden');
+        return;
+      }
+    }
+
     if ((n = el('[data-sp]'))) {
       E.chooseSpirit(st, 0, +n.dataset.sp);
       FX.cube(true);

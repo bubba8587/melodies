@@ -228,9 +228,12 @@
 </div>
 
 <!-- STATS MODAL -->
-<div id="statsmodal" class="modal hidden">
+<div id="statsmodal" class="modal hidden" data-dismiss="1">
   <div class="mbox stats-box">
-    <h2>Stats</h2>
+    <div class="mhead">
+      <h2>Stats</h2>
+      <button class="mclose" data-close="statsmodal" aria-label="Close">×</button>
+    </div>
     <div id="statsbody"></div>
     <div class="modal-actions">
       <button id="resetstats" class="danger-link">Reset</button>
@@ -240,8 +243,12 @@
 </div>
 
 <!-- OPPONENT PEEK MODAL -->
-<div id="peekmodal" class="modal hidden">
+<div id="peekmodal" class="modal hidden" data-dismiss="1">
   <div class="mbox peek-box">
+    <div class="mhead">
+      <h2>Landscape</h2>
+      <button class="mclose" data-close="peekmodal" aria-label="Close">×</button>
+    </div>
     <div id="peekbody"></div>
     <div class="modal-actions">
       <button id="closepeek" class="primary">Close</button>
@@ -250,9 +257,12 @@
 </div>
 
 <!-- RULES MODAL -->
-<div id="rulesmodal" class="modal hidden">
+<div id="rulesmodal" class="modal hidden" data-dismiss="1">
   <div class="mbox rules-box">
-    <h2>Rules</h2>
+    <div class="mhead">
+      <h2>Rules</h2>
+      <button class="mclose" data-close="rulesmodal" aria-label="Close">×</button>
+    </div>
     <p><b>Turn:</b> Draft 1 trio of tokens and place all 3 on your board. Optionally draft 1 card (max 4 active) and settle any completed habitats in any order. Undo freely until ending your turn.</p>
 
     <h3>Stacking</h3>

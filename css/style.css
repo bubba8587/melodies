@@ -816,6 +816,30 @@ g.clickable:hover .cell-base.legal { fill: #ccece2; stroke-width: 3; }
   box-shadow: var(--shadow-lg);
   padding: 22px 24px;
 }
+.mhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: -22px;
+  margin: -22px -24px 12px;
+  padding: 14px 18px 10px 24px;
+  background: var(--bg-paper);
+  border-bottom: 1px solid var(--line);
+  z-index: 3;
+}
+.mclose {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+}
 .setup-box, .spirit-box {
   padding: 0;
   display: flex;
@@ -1216,6 +1240,7 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   /* Modals on mobile */
   .modal { padding: 10px; }
   .mbox { max-height: 92dvh; border-radius: 16px; padding: 16px; }
+  .mhead { top: -16px; margin: -16px -16px 10px; padding: 12px 14px 10px 16px; }
   .setup-box, .spirit-box { padding: 0; }
   .setup-body { padding: 12px 14px 14px; gap: 10px; }
   .hero-wrap, .spirit-hero { height: 104px; }
