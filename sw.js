@@ -1,5 +1,5 @@
 // Melodies: offline-first service worker
-const CACHE = 'melodies-v13';
+const CACHE = 'melodies-v14';
 
 const ASSETS = [
   './',

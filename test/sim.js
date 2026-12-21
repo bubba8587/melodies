@@ -140,6 +140,11 @@ console.log('✓ All Melodies unit assertions & 45 portrait checks passed!');
   assert(JSON.stringify(d1.bag) !== JSON.stringify(d3.bag), 'different dates should yield different bags');
   const roundtrip = E.deserialize(E.serialize(d1));
   assert(roundtrip.daily === '2026-12-21', 'serialize/deserialize should preserve daily tag');
+
+  const lg = E.newGame({ bots: 1, board: 'river_large' });
+  assert(E.board(lg).n === 39, 'river_large should have 39 spaces');
+  const lgTokens = lg.bag.length + lg.display.reduce((a, s) => a + s.length, 0);
+  assert(lgTokens === 204, `river_large should scale bag to 204 tokens (got ${lgTokens})`);
 }
 
 const games = +process.argv[2] || 6;

@@ -49,6 +49,17 @@
     return out;
   }
 
+  function board39() {
+    const out = [];
+    const widths = [7, 6, 7, 6, 7, 6];
+    for (let r = 0; r < widths.length; r++) {
+      const w = widths[r];
+      const qStart = -Math.floor(r / 2);
+      for (let i = 0; i < w; i++) out.push([qStart + i, r]);
+    }
+    return out;
+  }
+
   function hexRadius(n) {
     const out = [];
     for (let r = -n; r <= n; r++)
@@ -79,11 +90,22 @@
       cells: board23(),
       endAt: 2,
     },
+    river_large: {
+      id: 'river_large',
+      name: 'River (Large)',
+      shortName: 'River (Large)',
+      waterMode: 'river',
+      bagScale: 1.7,
+      desc: '39 spaces · Expanded river board with a scaled 204-token pouch.',
+      cells: board39(),
+      endAt: 2,
+    },
     islands: {
       id: 'islands',
       name: 'Side B · Islands',
       shortName: 'Side B (Islands)',
       waterMode: 'islands',
+      gimmick: 'Water splits the board into separate landmasses. Score 5 pts per landmass instead of a river.',
       desc: '23 spaces · Score 5 pts per landmass separated by water.',
       cells: board23(),
       endAt: 2,
@@ -94,6 +116,7 @@
       shortName: 'Side C (Plaza)',
       waterMode: 'river',
       buildingRule: 'plaza4', // 8 pts if surrounded by 4+ distinct top colors
+      gimmick: 'Center space is blocked. Buildings score 8 pts instead of 5 when surrounded by 4+ distinct terrain colors.',
       desc: '22 spaces (center plaza blocked) · Buildings score 8 pts with 4+ neighbor colors.',
       cells: plazaCells,
       endAt: 2,
@@ -104,6 +127,7 @@
       shortName: 'Side D (Drylands)',
       waterMode: 'river',
       dryCells: drySet, // Dry spaces need adjacent Water; irrigated Trees score 2/4/8, Fields score 6!
+      gimmick: 'Dashed sun spaces are dry. Place Water adjacent to irrigate them — irrigated Trees score 2 / 4 / 8 and Fields score 6.',
       desc: '23 spaces · Irrigate Dry hexes with Water for boosted Trees (2/4/8) & Fields (6).',
       cells: board23(),
       endAt: 2,
@@ -122,6 +146,7 @@
       name: 'Meadow Isles',
       shortName: 'Meadow Isles',
       waterMode: 'islands',
+      gimmick: 'Hexagonal island map. Water splits landmasses for 5 pts each instead of a river.',
       desc: '22 spaces · Hexagonal islands layout.',
       cells: hexRadius(2).concat([[0, -3], [3, 0], [-3, 3]]),
       endAt: 2,

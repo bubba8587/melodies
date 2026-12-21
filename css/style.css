@@ -545,7 +545,8 @@ button.primary:hover:not(:disabled) {
     inset 0 2px 4px rgba(255, 255, 255, 0.45),
     inset 0 -3px 8px rgba(40, 28, 14, 0.14);
 }
-.board-frame.side-river {
+.board-frame.side-river,
+.board-frame.side-river_large {
   background: radial-gradient(circle at 50% 42%, #ece5cf 0%, #cfc3a4 100%);
   border: 3px solid #a69370;
 }
@@ -568,6 +569,75 @@ button.primary:hover:not(:disabled) {
 .board-frame.side-archipelago {
   background: radial-gradient(circle at 50% 42%, #c3e2e3 0%, #76aab3 100%);
   border: 3px solid #457782;
+}
+
+.board-info-btn {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 6;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 252, 245, 0.78);
+  color: var(--ink-soft);
+  border: 1px solid rgba(90, 76, 54, 0.28);
+  box-shadow: 0 2px 6px rgba(34, 26, 16, 0.14);
+  backdrop-filter: blur(4px);
+}
+.board-info-btn:hover { background: #fff; color: var(--ink); border-color: var(--accent); transform: none; }
+.board-info-btn.hidden { display: none; }
+
+.board-tip {
+  position: absolute;
+  top: 36px;
+  right: 8px;
+  z-index: 12;
+  max-width: 240px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(255, 252, 245, 0.97);
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 10px 24px rgba(30, 24, 16, 0.22);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.board-tip b { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 13px; margin-bottom: 2px; color: var(--ink); }
+.board-tip.hidden { display: none; }
+
+.toast {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 65;
+  pointer-events: none;
+  opacity: 0;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(26, 44, 38, 0.93);
+  color: #f6f1e6;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 22px rgba(18, 28, 24, 0.26);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.final {
+  background: rgba(140, 74, 18, 0.95);
+  border-color: rgba(255, 224, 150, 0.45);
+  color: #fff8e6;
 }
 
 .sanctuary-bar {

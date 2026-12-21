@@ -75,6 +75,7 @@
       id: def.id, name: def.name, shortName: def.shortName,
       waterMode: def.waterMode, buildingRule: def.buildingRule || 'standard',
       hasDry: !!def.dryCells, dry, endAt: def.endAt,
+      gimmick: def.gimmick || null, bagScale: def.bagScale || 1,
       cells, idx, nbrs, n: cells.length, placements: {},
     };
     boardCache[def.id] = b;
@@ -381,7 +382,11 @@
     const isSolo = opts.bots === 0;
     const board = getBoard(opts.board);
     const bag = [];
-    for (const [c, n] of Object.entries(D.BAG)) for (let i = 0; i < n; i++) bag.push(c);
+    const bagScale = board.bagScale || 1;
+    for (const [c, n] of Object.entries(D.BAG)) {
+      const cnt = Math.round(n * bagScale);
+      for (let i = 0; i < cnt; i++) bag.push(c);
+    }
     shuffle(bag, rng);
 
     let deckCards = D.CREATURES.filter((c) => c.set === 'base' || (opts.moonlit && c.set === 'moon')).slice();

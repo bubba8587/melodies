@@ -30,6 +30,18 @@
     setTimeout(() => el.remove(), 800);
   }
 
+  let toastTimer = null;
+  function showToast(msg, opts) {
+    const el = $('toast');
+    if (!el || !msg) return;
+    opts = opts || {};
+    clearTimeout(toastTimer);
+    el.textContent = msg;
+    el.classList.toggle('final', !!opts.final);
+    el.classList.add('show');
+    toastTimer = setTimeout(() => el.classList.remove('show'), opts.ms || 1500);
+  }
+
   // ---------- 2.5D SVG Geometry & Icons ----------
   function hexPts(x, y, s) {
     const p = [];
@@ -506,19 +518,17 @@
     if (sel.hand >= st.turn.hand.length) sel.hand = 0;
     if (me.sanctuaryCell >= 0) sel.placeSanctuary = false;
 
-    const statusEl = $('status');
-    statusEl.classList.toggle('final', !!st.endTriggered && !st.over);
-    if (st.over) statusEl.textContent = 'Game over';
-    else if (st.endTriggered) statusEl.textContent = st.current === 0 ? 'Final round' : `${st.players[st.current].name} (final round)`;
-    else if (st.current !== 0) statusEl.textContent = `${st.players[st.current].name}…`;
-    else statusEl.textContent = '';
-
     $('pouchmeta').textContent = `${st.bag.length}`;
     $('deckmeta').textContent = `${st.deck.length}`;
 
     const wrap = $('boardwrap');
-    const frameCls = b.id === 'plaza' ? 'side-plaza' : (b.id === 'drylands' ? 'side-drylands' : (b.waterMode === 'islands' ? 'side-islands' : 'side-river'));
-    wrap.className = 'board-frame ' + frameCls;
+    wrap.className = 'board-frame side-' + b.id;
+
+    const infoBtn = $('boardinfo');
+    if (infoBtn) {
+      infoBtn.classList.toggle('hidden', !b.gimmick);
+      if (!b.gimmick) $('boardtip').classList.add('hidden');
+    }
 
     $('display').innerHTML = st.display.map((set, i) => set
       ? `<div class="set ${myTurn && st.turn.setIdx === null ? 'clickable' : ''}" data-set="${i}">${set.map((c) => tokenChip(c)).join('')}</div>`
@@ -771,10 +781,19 @@
   }
 
   // ---------- Flow ----------
-  function runBots() {
-    if (st.over || st.current === 0) { busy = false; saveGame(); render(); return; }
+  function runBots(fromBot) {
+    if (st.over || st.current === 0) {
+      busy = false;
+      saveGame();
+      render();
+      if (!st.over && fromBot) {
+        showToast(st.endTriggered ? 'Final round — Your turn' : 'Your turn', { ms: 1600, final: !!st.endTriggered });
+      }
+      return;
+    }
     busy = true;
     render();
+    showToast(`${st.players[st.current].name} playing…`, { ms: 1100, final: !!st.endTriggered });
     const thinkMs = fastBots ? 140 : 480;
     const gapMs = fastBots ? 90 : 280;
     setTimeout(() => {
@@ -782,7 +801,7 @@
       E.endTurn(st);
       saveGame();
       render();
-      setTimeout(runBots, gapMs);
+      setTimeout(() => runBots(true), gapMs);
     }, thinkMs);
   }
 
@@ -800,10 +819,12 @@
     });
     $('endmodal').classList.add('hidden');
     $('setupmodal').classList.add('hidden');
+    $('boardtip').classList.add('hidden');
     $('cancelsetup').classList.remove('hidden');
     E.log(st, st.solo ? 'Solo game started.' : 'Game started.');
     if (needSpirit()) promptSpirit();
     else if (needSanctuary()) promptSanctuary();
+    else showToast('Your turn', { ms: 1400 });
     saveGame();
     render();
   }
@@ -812,6 +833,21 @@
   function onClick(ev) {
     const el = (q) => ev.target.closest(q);
     let n;
+
+    if ((n = el('#boardinfo'))) {
+      if (!st) return;
+      const b = E.board(st);
+      const tip = $('boardtip');
+      if (b.gimmick && tip) {
+        tip.innerHTML = `<b>${b.shortName}</b>${b.gimmick}`;
+        tip.classList.toggle('hidden');
+      }
+      return;
+    }
+    const btip = $('boardtip');
+    if (btip && !btip.classList.contains('hidden') && !el('#boardtip')) {
+      btip.classList.add('hidden');
+    }
 
     if ((n = el('[data-close]'))) {
       const m = $(n.dataset.close);
@@ -994,9 +1030,13 @@
       E.log(st, `${parts.join(', ')} · ${E.score(st, 0).total} pts`);
       sel = { hand: 0, cardSlot: null, placeSanctuary: false };
       hoverCell = null;
+      const wasEnd = !!st.endTriggered;
       E.endTurn(st);
       saveGame();
-      runBots();
+      if (st.solo && !st.over && !wasEnd && st.endTriggered) {
+        showToast('Final round', { ms: 1800, final: true });
+      }
+      runBots(false);
     };
 
     $('soundbtn').onclick = () => { FX.toggle(); syncAudioBtn(); };
@@ -1097,7 +1137,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         sel.cardSlot = null; sel.placeSanctuary = false; activeLens = null;
-        ['rulesmodal', 'statsmodal', 'peekmodal', 'inspectmodal'].forEach((id) => $(id).classList.add('hidden'));
+        ['rulesmodal', 'statsmodal', 'peekmodal', 'inspectmodal', 'boardtip'].forEach((id) => $(id).classList.add('hidden'));
         if (st) render();
         return;
       }
