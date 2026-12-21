@@ -904,11 +904,22 @@ g.clickable:hover .cell-base.legal { fill: #ccece2; stroke-width: 3; }
 .field select {
   font: inherit;
   width: 100%;
-  padding: 8px 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 8px 34px 8px 11px;
   border-radius: 9px;
   border: 1.5px solid var(--line-strong);
-  background: #fff;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%235f574d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 12px;
   color: var(--ink);
+  cursor: pointer;
+}
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
 }
 
 .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
