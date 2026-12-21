@@ -950,3 +950,249 @@ g.clickable:hover .cell-base.legal { fill: #ccece2; stroke-width: 3; }
 .dot.g { background: #66a856; }
 .dot.k { background: #d15a47; }
 code { background: var(--bg-warm); padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+/* ---------- TOUCH & INTERACTION POLISH ---------- */
+button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none) {
+  .set.clickable::after { display: none; }
+  button:hover:not(:disabled),
+  .set.clickable:hover,
+  .card.clickable:hover,
+  .handtok:hover,
+  .opp:hover { transform: none; }
+}
+
+/* ---------- MOBILE NAVIGATION & QUICK-DRAFT STRIP (HIDDEN ON DESKTOP) ---------- */
+.mob-tabs {
+  display: none;
+}
+.mob-display {
+  display: none;
+}
+
+/* ---------- DESKTOP COMPACT PROPORTIONS ---------- */
+@media (min-width: 961px) {
+  .tabletop {
+    grid-template-columns: 316px minmax(470px, 1fr) 272px;
+    gap: 16px;
+    padding: 12px 18px 24px;
+  }
+  .set { min-height: 48px; padding: 5px 10px; }
+  .chip { width: 36px; height: 36px; }
+  .card-art { height: 72px; }
+}
+
+/* ---------- TABLET & MOBILE LAYOUT (<= 960px) ---------- */
+@media (max-width: 960px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .brand h1 { font-size: 18px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .status-pill {
+    order: 3;
+    flex: 1 1 100%;
+    font-size: 12px;
+    padding: 4px 10px;
+    text-align: center;
+  }
+  .hbtns {
+    margin-left: auto;
+    gap: 4px;
+  }
+  .topbar .iconbtn,
+  .topbar button.primary {
+    padding: 5px 9px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+
+  /* Sticky 3-tab view switcher */
+  .mob-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(237, 230, 214, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 83px;
+    z-index: 18;
+  }
+  .mob-tab {
+    padding: 8px 6px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    background: rgba(250, 246, 238, 0.72);
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .mob-tab.active {
+    background: #fff;
+    border-color: var(--accent);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+  .mob-tab.notify::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* Show only active tab panel */
+  .tabletop {
+    display: block;
+    padding: 10px 10px calc(92px + env(safe-area-inset-bottom));
+  }
+  .tabletop > section { display: none; }
+  .tabletop.tab-center > #center { display: flex; }
+  .tabletop.tab-left > #left { display: block; }
+  .tabletop.tab-right > #right { display: block; }
+
+  /* Compact single-row scrollable Score Lens */
+  .score-lens {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px 10px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+  .score-lens::-webkit-scrollbar { display: none; }
+  .score-total {
+    position: sticky;
+    left: 0;
+    background: rgba(250, 246, 238, 0.96);
+    z-index: 2;
+    font-size: 19px;
+    padding-right: 10px;
+  }
+  .lens-chip {
+    flex-shrink: 0;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  /* Quick-draft horizontal trio strip right above the board */
+  .mob-display {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding: 2px 1px;
+  }
+  .mob-display::-webkit-scrollbar { display: none; }
+  .mob-display.hidden { display: none; }
+  .mob-display .set {
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 5px 8px;
+    gap: 2px;
+    scroll-snap-align: start;
+    border-radius: 12px;
+  }
+  .mob-display .chip { width: 34px; height: 34px; }
+
+  /* Edge-to-edge finger-friendly board */
+  .board-frame {
+    max-width: 520px;
+    padding: 8px 8px 10px;
+    border-radius: 16px;
+  }
+
+  /* Sticky bottom thumb dock for Hand + Undo + End Turn */
+  .handrow {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    max-width: none;
+    border-radius: 16px 16px 0 0;
+    border: none;
+    border-top: 1px solid var(--line-strong);
+    background: rgba(250, 246, 238, 0.96);
+    backdrop-filter: blur(10px);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    min-height: 64px;
+    box-shadow: 0 -6px 22px rgba(24, 20, 14, 0.16);
+    gap: 8px;
+  }
+  .chip.big { width: 46px; height: 46px; }
+  .handtok .keyhint { display: none; }
+  .handrow .btns button {
+    padding: 9px 12px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  /* Horizontal swipeable Habitats carousel below board */
+  .mycards-row {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    gap: 10px;
+    padding: 4px 2px 6px;
+  }
+  .mycards-row::-webkit-scrollbar { display: none; }
+  .mycards-row .card,
+  .mycards-row .slot-empty {
+    flex: 0 0 132px;
+    scroll-snap-align: start;
+  }
+  .mycards-row .card-art { height: 56px; }
+  .mycards-row .pattern { height: 52px; }
+  .mycards-row .slot-empty { min-height: 128px; }
+
+  /* Supply & Market tab grids */
+  #left .display-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 8px;
+  }
+  #left .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 10px;
+  }
+
+  /* Modals on mobile */
+  .modal { padding: 10px; }
+  .mbox { max-height: 92dvh; border-radius: 16px; padding: 16px; }
+  .setup-box, .spirit-box { padding: 0; }
+  .setup-body { padding: 14px 16px 16px; gap: 10px; }
+  .hero-wrap, .spirit-hero { height: 118px; }
+  .hero-overlay h2 { font-size: 22px; }
+  .end-box, .stats-box { overflow-x: auto; }
+}
+
+@media (max-width: 520px) {
+  .topbar .iconbtn#speedbtn { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .spirit-choices { grid-template-columns: 1fr; padding: 14px 16px 16px; gap: 10px; }
+  .stat-grid { gap: 6px; }
+  .stat-tile { padding: 8px 6px; }
+  .stat-tile b { font-size: 20px; }
+  .sanctuary-bar { flex-wrap: wrap; gap: 6px; }
+}
+

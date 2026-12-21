@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Melodies</title>
 <meta name="description" content="Melodies — a hex tile stacking and habitat pattern strategy game.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232e6b5e'/><path d='M9 22 C8 13 17 8 23 10 C22 18 15 23 9 22 Z M10 21 L19 13' fill='%23eaf7ef' fill-opacity='0.35' stroke='%23eaf7ef' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -33,11 +33,17 @@
     <button id="speedbtn" class="iconbtn" title="Bot turn speed">Normal</button>
     <button id="statsbtn" class="iconbtn">Stats</button>
     <button id="rulesbtn" class="iconbtn">Rules</button>
-    <button id="newgame" class="primary">New game</button>
+    <button id="newgame" class="primary">New</button>
   </div>
 </header>
 
-<main class="tabletop">
+<nav id="mobtabs" class="mob-tabs" aria-label="Views">
+  <button class="mob-tab active" data-tab="center">Board</button>
+  <button class="mob-tab" data-tab="left" id="tab-supply">Supply</button>
+  <button class="mob-tab" data-tab="right" id="tab-players">Players</button>
+</nav>
+
+<main class="tabletop tab-center" id="tabletop">
   <!-- LEFT: Central Supply -->
   <section id="left" class="panel supply-panel">
     <div class="section-head">
@@ -56,6 +62,7 @@
   <!-- CENTER: Personal Landscape Board -->
   <section id="center" class="center-stage">
     <div id="myscore" class="score-lens"></div>
+    <div id="mobdisplay" class="mob-display hidden"></div>
 
     <div id="boardwrap" class="board-frame side-river">
       <div class="board-header">
