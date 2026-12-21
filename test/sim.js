@@ -12,6 +12,25 @@ assert.strictEqual(totalTokens, 120, 'Bag must have 120 wooden tokens');
 for (const c of D.CREATURES.concat(D.WHISPERS)) {
   assert(fs.existsSync(path.join(__dirname, '..', c.art)), 'Missing portrait: ' + c.art);
 }
+// Every creature must have a unique habitat pattern under all 12 hex symmetries
+{
+  const rot = (q, r) => [-r, q + r];
+  const seenPat = new Set();
+  for (const c of D.CREATURES) {
+    const base = c.cells.map((x) => [x.q, x.r]);
+    const keys = [];
+    for (const start of [base, base.map(([q, r]) => [r, q])]) {
+      let offs = start;
+      for (let k = 0; k < 6; k++) {
+        keys.push(c.cells[0].s + '@' + offs.slice(1).map(([q, r], i) => `${q},${r}:${c.cells[i + 1].s}`).sort().join('|'));
+        offs = offs.map(([q, r]) => rot(q, r));
+      }
+    }
+    const canon = keys.sort()[0];
+    assert(!seenPat.has(canon), 'Duplicate creature pattern: ' + c.name);
+    seenPat.add(canon);
+  }
+}
 
 // 2. Stacking rules
 assert(E.canStack('', 'W') && !E.canStack('W', 'W'));

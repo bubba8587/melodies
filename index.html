@@ -35,6 +35,7 @@
   </div>
   <div id="status" class="status-pill"></div>
   <div class="hbtns">
+    <button id="playersbtn" class="iconbtn mob-only">Players</button>
     <button id="soundbtn" class="iconbtn" title="Toggle sound">Muted</button>
     <button id="speedbtn" class="iconbtn" title="Bot turn speed">Normal</button>
     <button id="statsbtn" class="iconbtn">Stats</button>
@@ -43,22 +44,16 @@
   </div>
 </header>
 
-<nav id="mobtabs" class="mob-tabs" aria-label="Views">
-  <button class="mob-tab active" data-tab="center">Board</button>
-  <button class="mob-tab" data-tab="left" id="tab-supply">Supply</button>
-  <button class="mob-tab" data-tab="right" id="tab-players">Players</button>
-</nav>
-
-<main class="tabletop tab-center" id="tabletop">
+<main class="tabletop" id="tabletop">
   <!-- LEFT: Central Supply -->
   <section id="left" class="panel supply-panel">
-    <div class="section-head">
+    <div class="section-head desk-only">
       <h2>Supply</h2>
       <span id="pouchmeta" class="meta-pill">120</span>
     </div>
     <div id="display" class="display-grid"></div>
 
-    <div class="section-head" style="margin-top:16px">
+    <div class="section-head desk-only" style="margin-top:16px">
       <h2>Animals</h2>
       <span id="deckmeta" class="meta-pill">32</span>
     </div>
@@ -68,7 +63,6 @@
   <!-- CENTER: Personal Landscape Board -->
   <section id="center" class="center-stage">
     <div id="myscore" class="score-lens"></div>
-    <div id="mobdisplay" class="mob-display hidden"></div>
 
     <div id="boardwrap" class="board-frame side-river">
       <div id="myboard" class="board-canvas"></div>
@@ -85,7 +79,7 @@
 
     <div id="sanctuarybar" class="sanctuary-bar hidden"></div>
 
-    <div class="section-head mycards-head">
+    <div class="section-head mycards-head desk-only">
       <h2>Habitats</h2>
     </div>
     <div id="mycards" class="mycards-row"></div>
@@ -94,6 +88,10 @@
 
   <!-- RIGHT: Opponents / Solo + Log -->
   <section id="right" class="panel right-panel">
+    <div class="mob-sheet-head mob-only">
+      <h2 id="sheettitle">Players</h2>
+      <button id="closeplayers">Close</button>
+    </div>
     <div id="opponents"></div>
     <div class="section-head" style="margin-top:12px">
       <h2>Log</h2>

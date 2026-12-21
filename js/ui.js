@@ -12,22 +12,11 @@
   let activeLens = null;
   let hoverCard = null;
   let hoverCell = null;
-  let mobTab = 'center';
   let busy = false;
   let fastBots = false;
   let recordedEnd = false;
 
   const $ = (id) => document.getElementById(id);
-  const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
-
-  function setMobTab(tab) {
-    mobTab = tab;
-    const main = $('tabletop');
-    if (main) main.className = 'tabletop tab-' + tab;
-    document.querySelectorAll('.mob-tab').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.tab === tab);
-    });
-  }
 
   // ---------- 2.5D SVG Geometry & Icons ----------
   function hexPts(x, y, s) {
@@ -474,29 +463,14 @@
     const frameCls = b.id === 'plaza' ? 'side-plaza' : (b.id === 'drylands' ? 'side-drylands' : (b.waterMode === 'islands' ? 'side-islands' : 'side-river'));
     wrap.className = 'board-frame ' + frameCls;
 
-    const displayHTML = st.display.map((set, i) => set
+    $('display').innerHTML = st.display.map((set, i) => set
       ? `<div class="set ${myTurn && st.turn.setIdx === null ? 'clickable' : ''}" data-set="${i}">${set.map((c) => tokenChip(c)).join('')}</div>`
       : '<div class="set empty"></div>').join('');
-    $('display').innerHTML = displayHTML;
 
-    // Mobile quick-draft strip right above the board when a trio still needs to be picked
-    const mobDisp = $('mobdisplay');
-    if (mobDisp) {
-      const showQuick = myTurn && E.mustTakeSet(st);
-      mobDisp.classList.toggle('hidden', !showQuick);
-      mobDisp.innerHTML = showQuick
-        ? st.display.map((set, i) => set ? `<div class="set clickable" data-set="${i}">${set.map((c) => tokenChip(c)).join('')}</div>` : '').join('')
-        : '';
-    }
-
-    // Update mobile tab labels & notification dots
-    const tabSup = $('tab-supply');
-    if (tabSup) {
-      const canDraftAny = myTurn && (E.mustTakeSet(st) || (!st.turn.tookCard && !st.turn.discardedCard && me.cards.length < E.MAX_CARDS));
-      tabSup.classList.toggle('notify', canDraftAny);
-    }
-    const tabPl = $('tab-players');
-    if (tabPl) tabPl.textContent = st.solo ? 'Solo' : 'Players';
+    const plBtn = $('playersbtn');
+    if (plBtn) plBtn.textContent = st.solo ? 'Solo' : 'Players';
+    const shTitle = $('sheettitle');
+    if (shTitle) shTitle.textContent = st.solo ? 'Solo' : 'Players';
 
     const canTake = myTurn && !st.turn.tookCard && !st.turn.discardedCard && me.cards.length < E.MAX_CARDS;
     const canDiscard = st.solo && myTurn && !st.turn.tookCard && !st.turn.discardedCard;
@@ -761,10 +735,6 @@
     const el = (q) => ev.target.closest(q);
     let n;
 
-    if ((n = el('[data-tab]'))) {
-      setMobTab(n.dataset.tab);
-      return;
-    }
     if ((n = el('[data-sp]'))) {
       E.chooseSpirit(st, 0, +n.dataset.sp);
       FX.cube(true);
@@ -813,13 +783,9 @@
     if ((n = el('[data-set]'))) {
       if (E.takeSet(st, +n.dataset.set)) {
         FX.draft(); sel.hand = 0; sel.cardSlot = null; sel.placeSanctuary = false; saveGame();
-        if (isMobile() && mobTab !== 'center') setMobTab('center');
       }
     } else if ((n = el('[data-market]'))) {
-      if (E.takeCard(st, +n.dataset.market)) {
-        FX.card(); saveGame();
-        if (isMobile() && mobTab !== 'center') setMobTab('center');
-      }
+      if (E.takeCard(st, +n.dataset.market)) { FX.card(); saveGame(); }
     } else if ((n = el('[data-hand]'))) {
       sel.hand = +n.dataset.hand; sel.cardSlot = null; sel.placeSanctuary = false;
     } else if ((n = el('[data-slot]'))) {
@@ -935,6 +901,8 @@
     };
 
     $('newgame').onclick = () => { refreshResumeBanner(); $('setupmodal').classList.remove('hidden'); };
+    $('playersbtn').onclick = () => $('right').classList.toggle('mob-open');
+    $('closeplayers').onclick = () => $('right').classList.remove('mob-open');
     $('cancelsetup').onclick = () => $('setupmodal').classList.add('hidden');
     $('again').onclick = () => { $('endmodal').classList.add('hidden'); refreshResumeBanner(); $('setupmodal').classList.remove('hidden'); };
     $('closeend').onclick = () => $('endmodal').classList.add('hidden');
