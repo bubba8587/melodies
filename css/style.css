@@ -1282,12 +1282,12 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     border-radius: 7px;
   }
 
-  /* Fullscreen / PWA safe-area clearance: title top-left next to center cutout, buttons on row 2 */
+  /* Fullscreen / PWA: title sits up in the top-left ear beside the center camera cutout, buttons below on row 2 */
   body.is-fs .topbar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
-    padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+    gap: 5px;
+    padding: 6px max(16px, env(safe-area-inset-right)) 7px max(16px, env(safe-area-inset-left));
   }
   body.is-fs .hbtns {
     margin-left: 0;
@@ -1297,17 +1297,17 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   }
   body.is-fs .topbar .iconbtn {
     padding: 5px 8px;
-    min-height: 29px;
+    min-height: 28px;
   }
   body.is-fs .topbar button.primary {
     padding: 4px 12px;
-    min-height: 29px;
+    min-height: 28px;
   }
   body.is-fs .tabletop {
-    padding-top: 6px;
+    padding-top: 5px;
   }
   body.is-fs .toast {
-    top: max(82px, calc(env(safe-area-inset-top) + 72px));
+    top: 76px;
   }
 
   /* Single-screen vertical flex flow using display:contents */
