@@ -1248,12 +1248,12 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     border-radius: 7px;
   }
 
-  /* Fullscreen / PWA safe-area clearance: 2-row centered header avoids camera cutouts & rounded corners */
+  /* Fullscreen / PWA safe-area clearance: title top-left next to center cutout, buttons on row 2 */
   body.is-fs .topbar {
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding: max(30px, calc(env(safe-area-inset-top) + 12px)) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left));
+    align-items: flex-start;
+    gap: 6px;
+    padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
   }
   body.is-fs .hbtns {
     margin-left: 0;
@@ -1262,18 +1262,18 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     width: 100%;
   }
   body.is-fs .topbar .iconbtn {
-    padding: 6px 9px;
-    min-height: 31px;
+    padding: 5px 8px;
+    min-height: 29px;
   }
   body.is-fs .topbar button.primary {
-    padding: 5px 13px;
-    min-height: 31px;
+    padding: 4px 12px;
+    min-height: 29px;
   }
   body.is-fs .tabletop {
-    padding-top: 10px;
+    padding-top: 6px;
   }
   body.is-fs .toast {
-    top: max(112px, calc(env(safe-area-inset-top) + 94px));
+    top: max(82px, calc(env(safe-area-inset-top) + 72px));
   }
 
   /* Single-screen vertical flex flow using display:contents */
