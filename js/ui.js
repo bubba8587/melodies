@@ -1003,4 +1003,9 @@
 
   G.UI = { init, newGame, _state: () => st };
   window.addEventListener('DOMContentLoaded', init);
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 })(window);
