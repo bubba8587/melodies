@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melodies</title>
+<meta name="description" content="Melodies — a hex tile stacking and habitat pattern strategy game.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232e6b5e'/><path d='M9 22 C8 13 17 8 23 10 C22 18 15 23 9 22 Z M10 21 L19 13' fill='%23eaf7ef' fill-opacity='0.35' stroke='%23eaf7ef' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preload" as="image" href="assets/biome_water.jpg">
+<link rel="preload" as="image" href="assets/biome_forest.jpg">
+<link rel="preload" as="image" href="assets/biome_field.jpg">
+<link rel="preload" as="image" href="assets/biome_mountain.jpg">
+<link rel="preload" as="image" href="assets/biome_village.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 19 C4 10 13 5 19 7 C18 15 11 20 5 19 Z" fill="currentColor" fill-opacity="0.22"/>
+        <path d="M6 18 L15 10"/>
+      </svg>
+    </span>
+    <h1>Melodies</h1>
+  </div>
+  <div id="status" class="status-pill"></div>
+  <div class="hbtns">
+    <button id="soundbtn" class="iconbtn" title="Toggle sound">Muted</button>
+    <button id="speedbtn" class="iconbtn" title="Bot turn speed">Normal</button>
+    <button id="statsbtn" class="iconbtn">Stats</button>
+    <button id="rulesbtn" class="iconbtn">Rules</button>
+    <button id="newgame" class="primary">New game</button>
+  </div>
+</header>
+
+<main class="tabletop">
+  <!-- LEFT: Central Supply -->
+  <section id="left" class="panel supply-panel">
+    <div class="section-head">
+      <h2>Supply</h2>
+      <span id="pouchmeta" class="meta-pill">120</span>
+    </div>
+    <div id="display" class="display-grid"></div>
+
+    <div class="section-head" style="margin-top:16px">
+      <h2>Animals</h2>
+      <span id="deckmeta" class="meta-pill">32</span>
+    </div>
+    <div id="market" class="card-grid"></div>
+  </section>
+
+  <!-- CENTER: Personal Landscape Board -->
+  <section id="center" class="center-stage">
+    <div id="myscore" class="score-lens"></div>
+
+    <div id="boardwrap" class="board-frame side-river">
+      <div class="board-header">
+        <span id="boardbadge" class="board-badge">Side A · River</span>
+        <span id="emptybadge" class="board-empty">23 empty</span>
+      </div>
+      <div id="myboard" class="board-canvas"></div>
+      <div id="hovertip" class="hover-tip hidden"></div>
+    </div>
+
+    <div class="handrow">
+      <div id="hand" class="hand-tray"></div>
+      <div class="btns">
+        <button id="undo" title="Ctrl/Cmd+Z">Undo</button>
+        <button id="endturn" class="primary" title="Space">End turn</button>
+      </div>
+    </div>
+
+    <div id="sanctuarybar" class="sanctuary-bar hidden"></div>
+
+    <div class="section-head mycards-head">
+      <h2>Habitats <small id="slotmeta">4 free</small></h2>
+    </div>
+    <div id="mycards" class="mycards-row"></div>
+    <div id="mydone" class="done-strip"></div>
+  </section>
+
+  <!-- RIGHT: Opponents / Solo + Log -->
+  <section id="right" class="panel right-panel">
+    <div id="opponents"></div>
+    <div class="section-head" style="margin-top:12px">
+      <h2>Log</h2>
+    </div>
+    <div id="log" class="log-list"></div>
+  </section>
+</main>
+
+<!-- SETUP MODAL -->
+<div id="setupmodal" class="modal">
+  <div class="mbox setup-box">
+    <div class="hero-wrap">
+      <img src="assets/hero_banner.jpg" alt="" class="hero-img">
+      <div class="hero-overlay">
+        <h2>Melodies</h2>
+      </div>
+    </div>
+
+    <div class="setup-body">
+      <div id="resumewrap" class="resume-banner hidden">
+        <div>
+          <strong>Saved game</strong>
+          <div id="resumedesc" class="muted"></div>
+        </div>
+        <button id="resumebtn" class="primary">Resume</button>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Players</span>
+          <select id="optbots">
+            <option value="0">Solo (Official)</option>
+            <option value="1">2 Players (1 Bot)</option>
+            <option value="2" selected>3 Players (2 Bots)</option>
+            <option value="3">4 Players (3 Bots)</option>
+          </select>
+        </label>
+
+        <label class="field" id="diffwrap">
+          <span>Bot Skill</span>
+          <select id="optdiff">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+
+        <label class="field full">
+          <span>Board</span>
+          <select id="optboard">
+            <option value="river" selected>Side A · River (23)</option>
+            <option value="islands">Side B · Islands (23)</option>
+            <option value="plaza">Side C · Plaza (22)</option>
+            <option value="drylands">Side D · Drylands (23)</option>
+            <option value="valley">Grand Valley (25)</option>
+            <option value="archipelago">Meadow Isles (22)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="toggle-group">
+        <label class="check-card">
+          <input type="checkbox" id="optspirits">
+          <div>
+            <strong>Nature's Spirits</strong>
+            <small>1 Spirit card per player with end-game bonus.</small>
+          </div>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" id="optsanctuaries">
+          <div>
+            <strong>Sanctuaries</strong>
+            <small>4-token 2-color pillar &amp; final cube transfer.</small>
+          </div>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" id="optwhispers">
+          <div>
+            <strong>Whispers</strong>
+            <small>Shared-space Whisper cubes (2 alone / 5 shared).</small>
+          </div>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" id="optmoon">
+          <div>
+            <strong>Moonlit Pack</strong>
+            <small>12 extra high-value animal cards.</small>
+          </div>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelsetup" class="hidden">Cancel</button>
+        <button id="start" class="primary big-btn">Start</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NATURE'S SPIRIT DRAFT MODAL -->
+<div id="spiritmodal" class="modal hidden">
+  <div class="mbox spirit-box">
+    <div class="spirit-hero">
+      <img src="assets/spirit_aura.jpg" alt="">
+      <div class="hero-overlay">
+        <h2>Choose a Nature's Spirit</h2>
+      </div>
+    </div>
+    <div id="spiritbody" class="spirit-choices"></div>
+  </div>
+</div>
+
+<!-- SANCTUARY DRAFT MODAL -->
+<div id="sancmodal" class="modal hidden">
+  <div class="mbox spirit-box">
+    <div class="spirit-hero">
+      <img src="assets/biome_village.jpg" alt="">
+      <div class="hero-overlay">
+        <h2>Choose a Sanctuary</h2>
+      </div>
+    </div>
+    <div id="sancbody" class="spirit-choices"></div>
+  </div>
+</div>
+
+<!-- END-GAME MODAL -->
+<div id="endmodal" class="modal hidden">
+  <div class="mbox end-box">
+    <div id="endbody"></div>
+    <div class="modal-actions">
+      <button id="closeend">View Boards</button>
+      <button id="again" class="primary">Play Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS MODAL -->
+<div id="statsmodal" class="modal hidden">
+  <div class="mbox stats-box">
+    <h2>Stats</h2>
+    <div id="statsbody"></div>
+    <div class="modal-actions">
+      <button id="resetstats" class="danger-link">Reset</button>
+      <button id="closestats" class="primary">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- OPPONENT PEEK MODAL -->
+<div id="peekmodal" class="modal hidden">
+  <div class="mbox peek-box">
+    <div id="peekbody"></div>
+    <div class="modal-actions">
+      <button id="closepeek" class="primary">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- RULES MODAL -->
+<div id="rulesmodal" class="modal hidden">
+  <div class="mbox rules-box">
+    <h2>Rules</h2>
+    <p><b>Turn:</b> Draft 1 trio of tokens and place all 3 on your board. Optionally draft 1 card (max 4 active) and settle any completed habitats in any order. Undo freely until ending your turn.</p>
+
+    <h3>Stacking</h3>
+    <ul class="rule-list">
+      <li><span class="dot w"></span> <b>Water</b> &amp; <span class="dot y"></span> <b>Field:</b> empty spaces only.</li>
+      <li><span class="dot r"></span> <b>Mountain:</b> stacks up to 3.</li>
+      <li><span class="dot t"></span> <b>Trunk</b> &amp; <span class="dot g"></span> <b>Leaves:</b> trunks stack up to 2; Leaves go on empty or 1–2 trunks.</li>
+      <li><span class="dot k"></span> <b>Building:</b> empty, or on 1 Red, Brown, or Grey token.</li>
+      <li>Spaces with a cube cannot receive further tokens.</li>
+    </ul>
+
+    <h3>Scoring</h3>
+    <ul class="rule-list">
+      <li><b>Trees:</b> 1 / 3 / 7 by height (bare trunks score 0).</li>
+      <li><b>Mountains:</b> 1 / 3 / 7 by height, only if adjacent to another Mountain.</li>
+      <li><b>Fields:</b> 5 per connected group of 2+ Yellow tokens.</li>
+      <li><b>Buildings:</b> 5 per height-2 Building adjacent to 3+ distinct top colors (Side C: 8 with 4+ colors).</li>
+      <li><b>Water:</b> Side A longest river (shortest path): 2→2, 3→5, 4→8, 5→11, 6→15, +4 each after. Side B: 5 per island.</li>
+      <li><b>Side D (Drylands):</b> Dry hexes need adjacent Water; irrigated Trees score 2 / 4 / 8, Fields score 6.</li>
+    </ul>
+
+    <h3>Cards &amp; Expansions</h3>
+    <p><b>Animals:</b> Match exact heights (any rotation or mirror; any height-2 Building base counts). Score the highest uncovered number. Completing a card frees its slot.</p>
+    <p><b>Spirits:</b> Occupies 1 slot until its cube is placed, then unlocks its end-game bonus.</p>
+    <p><b>Sanctuaries:</b> Stack 2 of each color into a 4-high pillar on one hex for +3 per matching neighbor and to transfer final cubes from matching-color Animals.</p>
+    <p><b>Whispers:</b> Can share a hex with an Animal or Spirit cube (2 alone, 5 shared).</p>
+    <p><b>Keys:</b> <code>1–3</code> select token · <code>Ctrl/Cmd+Z</code> undo · <code>Space</code> end turn · <code>Esc</code> deselect.</p>
+
+    <div class="modal-actions">
+      <button id="closerules" class="primary">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
