@@ -35,6 +35,7 @@ body {
     radial-gradient(ellipse at 85% 100%, rgba(212, 224, 206, 0.55) 0%, transparent 50%),
     var(--bg-table);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
@@ -1094,6 +1095,10 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
 #soundbtn .ic-off { display: none; }
 #soundbtn.muted .ic-on { display: none; }
 #soundbtn.muted .ic-off { display: inline; }
+#fsbtn .ic-enter { display: inline; }
+#fsbtn .ic-exit { display: none; }
+#fsbtn.is-fs .ic-enter { display: none; }
+#fsbtn.is-fs .ic-exit { display: inline; }
 
 /* ---------- DESKTOP COMPACT PROPORTIONS ---------- */
 @media (min-width: 961px) {
@@ -1130,7 +1135,7 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   .hbtns { margin-left: auto; gap: 4px; flex-shrink: 0; }
   .topbar .btn-lbl { display: none; }
   .topbar .iconbtn {
-    padding: 5px 7px;
+    padding: 5px 6px;
     min-height: 28px;
     border-radius: 7px;
   }

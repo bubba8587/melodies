@@ -941,6 +941,28 @@
     $('soundbtn').onclick = () => { FX.toggle(); syncAudioBtn(); };
     syncAudioBtn();
 
+    const fsBtn = $('fsbtn');
+    const fsRoot = document.documentElement;
+    const canFs = !!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen);
+    if (!canFs || window.matchMedia('(display-mode: standalone)').matches) {
+      fsBtn.classList.add('hidden');
+    } else {
+      const syncFs = () => fsBtn.classList.toggle('is-fs', !!(document.fullscreenElement || document.webkitFullscreenElement));
+      fsBtn.onclick = () => {
+        const active = document.fullscreenElement || document.webkitFullscreenElement;
+        if (active) {
+          const ex = document.exitFullscreen || document.webkitExitFullscreen;
+          if (ex) Promise.resolve(ex.call(document)).catch(() => {});
+        } else {
+          const req = fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen;
+          if (req) Promise.resolve(req.call(fsRoot, { navigationUI: 'hide' })).catch(() => {});
+        }
+      };
+      document.addEventListener('fullscreenchange', syncFs);
+      document.addEventListener('webkitfullscreenchange', syncFs);
+      syncFs();
+    }
+
     $('speedbtn').onclick = () => {
       fastBots = !fastBots;
       $('speedbtn').textContent = fastBots ? 'Fast' : 'Normal';
