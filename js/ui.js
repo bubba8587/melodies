@@ -1137,7 +1137,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         sel.cardSlot = null; sel.placeSanctuary = false; activeLens = null;
-        ['rulesmodal', 'statsmodal', 'peekmodal', 'inspectmodal', 'boardtip'].forEach((id) => $(id).classList.add('hidden'));
+        ['setupmodal', 'rulesmodal', 'statsmodal', 'peekmodal', 'inspectmodal', 'boardtip'].forEach((id) => $(id).classList.add('hidden'));
         if (st) render();
         return;
       }
@@ -1150,7 +1150,25 @@
       }
     });
 
+    // Always keep a live board rendered behind the setup modal so canceling never shows an empty page
     refreshResumeBanner();
+    try {
+      const saved = E.deserialize(localStorage.getItem(SAVE_KEY));
+      if (saved && !saved.over) st = saved;
+    } catch (_) {}
+    if (!st) {
+      st = E.newGame({
+        bots: +$('optbots').value,
+        difficulty: $('optdiff').value,
+        board: $('optboard').value,
+        moonlit: $('optmoon').checked,
+        spirits: $('optspirits').checked,
+        sanctuaries: $('optsanctuaries').checked,
+        whispers: $('optwhispers').checked,
+      });
+    }
+    $('cancelsetup').classList.remove('hidden');
+    render();
   }
 
   G.UI = { init, newGame, _state: () => st };
