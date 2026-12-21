@@ -128,18 +128,12 @@ button.primary:hover:not(:disabled) {
 /* ---------- MAIN LAYOUT ---------- */
 .tabletop {
   display: grid;
-  grid-template-columns: 332px minmax(460px, 1fr) 292px;
-  gap: 18px;
-  padding: 16px 20px 28px;
+  grid-template-columns: clamp(276px, 23vw, 326px) minmax(0, 1fr) clamp(238px, 19.5vw, 286px);
+  gap: clamp(12px, 1.4vw, 18px);
+  padding: 12px clamp(12px, 1.6vw, 20px) 24px;
   max-width: 1520px;
   margin: 0 auto;
   align-items: start;
-}
-@media (max-width: 1240px) {
-  .tabletop { grid-template-columns: 300px 1fr 260px; gap: 14px; padding: 14px; }
-}
-@media (max-width: 1020px) {
-  .tabletop { grid-template-columns: 1fr; }
 }
 
 .panel {
@@ -227,8 +221,8 @@ button.primary:hover:not(:disabled) {
 }
 .mycards-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(120px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 10px);
   width: 100%;
 }
 @media (max-width: 720px) {
@@ -1202,20 +1196,60 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
 #fsbtn.is-fs .ic-enter { display: none; }
 #fsbtn.is-fs .ic-exit { display: inline; }
 
-/* ---------- DESKTOP COMPACT PROPORTIONS ---------- */
-@media (min-width: 961px) {
-  .tabletop {
-    grid-template-columns: 316px minmax(470px, 1fr) 272px;
-    gap: 16px;
-    padding: 12px 18px 24px;
-  }
-  .set { min-height: 48px; padding: 5px 10px; }
-  .chip { width: 36px; height: 36px; }
-  .card-art { height: 72px; }
+/* ---------- DESKTOP FLUID PROPORTIONS (>= 901px) ---------- */
+@media (min-width: 901px) {
+  .set { min-height: 46px; padding: 5px 10px; }
+  .chip { width: clamp(31px, 2.8vw, 36px); height: clamp(31px, 2.8vw, 36px); }
+  .card-art { height: clamp(58px, 5.4vw, 74px); }
+  .board-frame { max-width: min(512px, 100%); }
+  .center-stage { min-width: 0; }
+  .panel { min-width: 0; }
 }
 
-/* ---------- SINGLE-SCREEN ZERO-TAB MOBILE LAYOUT (<= 960px) ---------- */
-@media (max-width: 960px) {
+/* ---------- MID / NARROWER DESKTOP (901px – 1219px): 2-column tabletop + slide-over Players drawer ---------- */
+@media (min-width: 901px) and (max-width: 1219px) {
+  .tabletop {
+    grid-template-columns: clamp(256px, 31vw, 312px) minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px 14px 20px;
+  }
+  #playersbtn { display: inline-flex; }
+  #right {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(340px, 90vw);
+    z-index: 45;
+    border-radius: 16px 0 0 16px;
+    overflow-y: auto;
+    padding: 14px 16px 20px;
+    background: var(--bg-paper);
+    box-shadow: -12px 0 32px rgba(20, 26, 22, 0.28);
+  }
+  #right.mob-open { display: block; }
+  .mob-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mycards-row .card-body { padding: 4px 4px 6px; }
+  .mycards-row .pattern { height: 54px; }
+  .mycards-row .pt { min-width: 18px; height: 19px; font-size: 10px; }
+}
+
+@media (max-width: 1080px) {
+  .lens-lbl { display: none; }
+  .topbar .btn-lbl { display: none; }
+}
+
+/* ---------- SINGLE-SCREEN VERTICAL LAYOUT (<= 900px: half-screen desktop & mobile) ---------- */
+@media (max-width: 900px) {
   .desk-only { display: none !important; }
   .mob-only { display: inline-flex; }
 
@@ -1282,7 +1316,7 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     flex-direction: column;
     gap: 6px;
     padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-    max-width: 560px;
+    max-width: min(680px, 100%);
     margin: 0 auto;
   }
   #left, #center { display: contents; }
@@ -1455,6 +1489,21 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   .hero-overlay { padding: 10px 14px; }
   .hero-overlay h2 { font-size: 20px; }
   .end-box, .stats-box { overflow-x: auto; }
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .tabletop { gap: 8px; padding: 10px 14px 18px; }
+  .board-frame { max-width: 500px; padding: 8px 12px 10px; border-radius: 18px; }
+  #display .set { min-height: 44px; padding: 4px 6px; }
+  #display .chip { width: 29px; height: 29px; margin: 0 1px; }
+  .mycards-row { gap: 8px; }
+  .mycards-row .card-art { height: 60px; }
+  .mycards-row .pattern { height: 52px; }
+  #market { gap: 7px; }
+  #market .card-art { height: 56px; padding: 4px 6px; }
+  #market .card-title { font-size: 11px; }
+  #market .pattern { height: 48px; }
+  .pt { min-width: 17px; height: 18px; font-size: 10px; }
 }
 
 @media (max-width: 520px) {
