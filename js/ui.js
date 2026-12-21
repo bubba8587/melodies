@@ -651,6 +651,26 @@
   }
 
   // ---------- Modals ----------
+  function categoryIconSVG(key) {
+    const tokMap = { tree: 'G', mountain: 'R', field: 'Y', building: 'K', water: 'W' };
+    if (tokMap[key]) {
+      return `<svg viewBox="-16 -16 32 32" class="col-ic" aria-hidden="true">${woodenDiscSVG(0, -2, 13.5, tokMap[key], true, false)}</svg>`;
+    }
+    if (key === 'animals') {
+      return `<svg viewBox="-16 -16 32 32" class="col-ic" aria-hidden="true">${cubeCapSVG(0, 6, 30, null, 'animal')}</svg>`;
+    }
+    if (key === 'whispers') {
+      return `<svg viewBox="-16 -16 32 32" class="col-ic" aria-hidden="true">${cubeCapSVG(0, 6, 30, null, 'whisper')}</svg>`;
+    }
+    if (key === 'spirit') {
+      return `<svg viewBox="-16 -16 32 32" class="col-ic" aria-hidden="true">${cubeCapSVG(0, 6, 30, null, 'spirit')}</svg>`;
+    }
+    if (key === 'sanctuary') {
+      return `<svg viewBox="-16 -16 32 32" class="col-ic" aria-hidden="true">${sanctuaryCapSVG(0, 6, 30)}</svg>`;
+    }
+    return '';
+  }
+
   function showEnd() {
     const rows = st.players
       .map((p, i) => ({ p, s: E.score(st, i), cubes: E.cubeCount(p) }))
@@ -658,8 +678,8 @@
 
     const b = E.board(st);
     const cols = [
-      ['tree', 'Trees'], ['mountain', 'Mtn'], ['field', 'Fields'],
-      ['building', 'Bldg'], ['water', b.waterMode === 'islands' ? 'Islands' : 'River'],
+      ['tree', 'Trees'], ['mountain', 'Mountains'], ['field', 'Fields'],
+      ['building', 'Buildings'], ['water', b.waterMode === 'islands' ? 'Islands' : 'River'],
       ['animals', 'Animals'],
     ];
     if (st.opts.whispers) cols.push(['whispers', 'Whispers']);
@@ -679,8 +699,8 @@
     }
 
     $('endbody').innerHTML = headline +
-      `<table><tr><th>Player</th>${cols.map((c) => `<th>${c[1]}</th>`).join('')}<th>Total</th></tr>` +
-      rows.map((r, idx) => `<tr class="${idx === 0 ? 'winner' : ''}"><td>${r.p.name}</td>${cols.map((c) => `<td>${r.s[c[0]]}</td>`).join('')}<td><b>${r.s.total}</b></td></tr>`).join('') +
+      `<table class="end-table"><tr><th></th>${cols.map((c) => `<th title="${c[1]}" aria-label="${c[1]}">${categoryIconSVG(c[0])}</th>`).join('')}<th title="Total" aria-label="Total">Σ</th></tr>` +
+      rows.map((r, idx) => `<tr class="${idx === 0 ? 'winner' : ''}"><td>${r.p.name}</td>${cols.map((c) => `<td>${r.s[c[0]]}</td>`).join('')}<td class="tot-col"><b>${r.s.total}</b></td></tr>`).join('') +
       `</table><p class="muted" style="text-align:center">Cubes: ${rows.map((r) => `${r.p.name} ${r.cubes}`).join(' · ')}</p>`;
     $('endmodal').classList.remove('hidden');
   }
