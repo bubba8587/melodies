@@ -83,42 +83,57 @@
   }
 
   function woodenDiscSVG(x, y, r, color, showEmblem, isWildBase) {
-    const rx = r * 0.86, ry = r * 0.66, h = r * 0.34;
-    const fillTop = isWildBase ? '#cbbda8' : D.TOKENS[color].top;
+    const rx = r * 0.86, ry = r * 0.66, h = r * 0.36;
+    const fillTop = isWildBase ? '#d6c8b4' : D.TOKENS[color].top;
     const fillMid = isWildBase ? '#b0a089' : D.TOKENS[color].fill;
     const fillSide = isWildBase ? '#877863' : D.TOKENS[color].side;
     const strokeCol = isWildBase ? '#5a4e3e' : D.TOKENS[color].dark;
     const sw = Math.max(0.8, r * 0.045);
 
-    let out = `<ellipse cx="${x.toFixed(1)}" cy="${(y + h * 0.72).toFixed(1)}" rx="${(rx * 1.03).toFixed(1)}" ry="${(ry * 1.04).toFixed(1)}" fill="rgba(30,22,14,0.22)"/>`;
-    out += `<path d="M${(x - rx).toFixed(1)},${y.toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,0 ${(x + rx).toFixed(1)},${y.toFixed(1)} L${(x + rx).toFixed(1)},${(y + h).toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,1 ${(x - rx).toFixed(1)},${(y + h).toFixed(1)} Z" fill="${fillSide}" stroke="${strokeCol}" stroke-width="${sw.toFixed(1)}"/>`;
-    out += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${fillMid}" stroke="${strokeCol}" stroke-width="${sw.toFixed(1)}"/>`;
-    out += `<ellipse cx="${(x - rx * 0.08).toFixed(1)}" cy="${(y - ry * 0.1).toFixed(1)}" rx="${(rx * 0.78).toFixed(1)}" ry="${(ry * 0.72).toFixed(1)}" fill="${fillTop}" fill-opacity="0.55"/>`;
+    // Ambient + crisp contact shadow
+    let out = `<ellipse cx="${(x + r * 0.04).toFixed(1)}" cy="${(y + h + ry * 0.16).toFixed(1)}" rx="${(rx * 1.08).toFixed(1)}" ry="${(ry * 1.06).toFixed(1)}" fill="rgba(26,18,10,0.16)"/>`;
+    out += `<ellipse cx="${x.toFixed(1)}" cy="${(y + h * 0.82).toFixed(1)}" rx="${(rx * 1.01).toFixed(1)}" ry="${(ry * 1.01).toFixed(1)}" fill="rgba(26,18,10,0.22)"/>`;
 
-    if (showEmblem && !isWildBase) out += tokenEmblem(color, x, y, rx * 0.85);
-    else if (isWildBase) out += `<text x="${x.toFixed(1)}" y="${(y + r * 0.18).toFixed(1)}" text-anchor="middle" font-size="${(r * 0.52).toFixed(1)}" font-weight="700" fill="#4f4335">?</text>`;
+    // Cylindrical side wall + directional light/shadow bevel
+    out += `<path d="M${(x - rx).toFixed(1)},${y.toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,0 ${(x + rx).toFixed(1)},${y.toFixed(1)} L${(x + rx).toFixed(1)},${(y + h).toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,1 ${(x - rx).toFixed(1)},${(y + h).toFixed(1)} Z" fill="${fillSide}" stroke="${strokeCol}" stroke-width="${sw.toFixed(1)}"/>`;
+    out += `<path d="M${x.toFixed(1)},${(y + ry).toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,0 ${(x + rx).toFixed(1)},${y.toFixed(1)} L${(x + rx).toFixed(1)},${(y + h).toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,1 ${x.toFixed(1)},${(y + ry + h).toFixed(1)} Z" fill="rgba(18,12,6,0.18)"/>`;
+    out += `<path d="M${(x - rx).toFixed(1)},${y.toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,0 ${(x - rx * 0.18).toFixed(1)},${(y + ry * 0.98).toFixed(1)} L${(x - rx * 0.18).toFixed(1)},${(y + ry * 0.98 + h).toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0,1 ${(x - rx).toFixed(1)},${(y + h).toFixed(1)} Z" fill="rgba(255,255,255,0.14)"/>`;
+
+    // Upper face + warm top-left sheen + lacquered rim highlight
+    out += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${fillMid}" stroke="${strokeCol}" stroke-width="${sw.toFixed(1)}"/>`;
+    out += `<ellipse cx="${(x - rx * 0.1).toFixed(1)}" cy="${(y - ry * 0.12).toFixed(1)}" rx="${(rx * 0.76).toFixed(1)}" ry="${(ry * 0.7).toFixed(1)}" fill="${fillTop}" fill-opacity="0.62"/>`;
+    out += `<path d="M${(x - rx * 0.84).toFixed(1)},${(y + ry * 0.15).toFixed(1)} A${(rx * 0.86).toFixed(1)},${(ry * 0.84).toFixed(1)} 0 0,1 ${(x + rx * 0.72).toFixed(1)},${(y - ry * 0.42).toFixed(1)}" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="${Math.max(0.7, r * 0.055).toFixed(1)}" stroke-linecap="round"/>`;
+
+    if (showEmblem && !isWildBase) {
+      out += `<g opacity="0.28" transform="translate(0, ${(r * 0.045).toFixed(1)})">${tokenEmblem(color, x, y, rx * 0.84).replace(/stroke="[^"]+"/g, 'stroke="#ffffff"').replace(/fill="[^"]+"/g, 'fill="none"')}</g>`;
+      out += tokenEmblem(color, x, y, rx * 0.84);
+    } else if (isWildBase) {
+      out += `<text x="${x.toFixed(1)}" y="${(y + r * 0.18).toFixed(1)}" text-anchor="middle" font-size="${(r * 0.52).toFixed(1)}" font-weight="700" fill="#4f4335">?</text>`;
+    }
     return out;
   }
 
-  // Pure translucent acrylic 3D cube (Amber Animal / Crystal Spirit / Amethyst Whisper)
+  // Translucent frosted-acrylic 3D cube (Amber Animal / Crystal Spirit / Amethyst Whisper)
   function cubeCapSVG(x, y, s, cap, kind) {
     const r = s * (kind === 'dual' ? 0.3 : 0.36);
     const isSp = kind === 'spirit' || (cap && cap.spirit);
     const isWh = kind === 'whisper';
-    const topC = isWh ? '#e6ccff' : (isSp ? '#aaf4fa' : '#ffd978');
+    const topC = isWh ? '#edd9ff' : (isSp ? '#b8f7fc' : '#ffe18a');
     const leftC = isWh ? '#a86ee3' : (isSp ? '#4cc5d1' : '#e89d28');
-    const rightC = isWh ? '#763eb0' : (isSp ? '#2c8e9c' : '#c27612');
-    const stroke = isWh ? '#471d73' : (isSp ? '#175d68' : '#7a4506');
+    const rightC = isWh ? '#7238ad' : (isSp ? '#288996' : '#bd700f');
+    const stroke = isWh ? '#471d73' : (isSp ? '#165863' : '#784205');
 
     const cx = x, cy = y - r * 0.52;
-    const dx = r * 0.88, dy = r * 0.46, h = r * 0.86;
+    const dx = r * 0.88, dy = r * 0.46, h = r * 0.88;
     let out = `<g class="glyph-icon">`;
-    out += `<ellipse cx="${cx.toFixed(1)}" cy="${(cy + h + dy * 0.4).toFixed(1)}" rx="${(dx * 0.9).toFixed(1)}" ry="${(dy * 0.85).toFixed(1)}" fill="rgba(25,18,10,0.28)"/>`;
-    out += `<polygon points="${(cx - dx).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + dy).toFixed(1)} ${cx.toFixed(1)},${(cy + dy + h).toFixed(1)} ${(cx - dx).toFixed(1)},${(cy + h).toFixed(1)}" fill="${leftC}" fill-opacity="0.9" stroke="${stroke}" stroke-width="1"/>`;
-    out += `<polygon points="${(cx + dx).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + dy).toFixed(1)} ${cx.toFixed(1)},${(cy + dy + h).toFixed(1)} ${(cx + dx).toFixed(1)},${(cy + h).toFixed(1)}" fill="${rightC}" fill-opacity="0.92" stroke="${stroke}" stroke-width="1"/>`;
-    out += `<polygon points="${cx.toFixed(1)},${(cy - dy).toFixed(1)} ${(cx + dx).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + dy).toFixed(1)} ${(cx - dx).toFixed(1)},${cy.toFixed(1)}" fill="${topC}" fill-opacity="0.94" stroke="${stroke}" stroke-width="1"/>`;
-    // Subtle acrylic specular highlight
-    out += `<polygon points="${cx.toFixed(1)},${(cy - dy * 0.65).toFixed(1)} ${(cx + dx * 0.42).toFixed(1)},${(cy - dy * 0.15).toFixed(1)} ${cx.toFixed(1)},${(cy + dy * 0.15).toFixed(1)} ${(cx - dx * 0.42).toFixed(1)},${(cy - dy * 0.15).toFixed(1)}" fill="#fff" fill-opacity="0.38"/>`;
+    out += `<ellipse cx="${(cx + r * 0.06).toFixed(1)}" cy="${(cy + h + dy * 0.46).toFixed(1)}" rx="${(dx * 0.96).toFixed(1)}" ry="${(dy * 0.9).toFixed(1)}" fill="rgba(22,15,8,0.28)"/>`;
+    out += `<polygon points="${(cx - dx).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + dy).toFixed(1)} ${cx.toFixed(1)},${(cy + dy + h).toFixed(1)} ${(cx - dx).toFixed(1)},${(cy + h).toFixed(1)}" fill="${leftC}" fill-opacity="0.92" stroke="${stroke}" stroke-width="1"/>`;
+    out += `<polygon points="${(cx + dx).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + dy).toFixed(1)} ${cx.toFixed(1)},${(cy + dy + h).toFixed(1)} ${(cx + dx).toFixed(1)},${(cy + h).toFixed(1)}" fill="${rightC}" fill-opacity="0.94" stroke="${stroke}" stroke-width="1"/>`;
+    out += `<polygon points="${cx.toFixed(1)},${(cy - dy).toFixed(1)} ${(cx + dx).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + dy).toFixed(1)} ${(cx - dx).toFixed(1)},${cy.toFixed(1)}" fill="${topC}" fill-opacity="0.96" stroke="${stroke}" stroke-width="1"/>`;
+    // Inner acrylic refraction + top-ridge specular gleam
+    out += `<polygon points="${(cx - dx * 0.72).toFixed(1)},${(cy + h * 0.16).toFixed(1)} ${(cx - dx * 0.18).toFixed(1)},${(cy + dy * 0.65 + h * 0.16).toFixed(1)} ${(cx - dx * 0.18).toFixed(1)},${(cy + dy * 0.65 + h * 0.68).toFixed(1)} ${(cx - dx * 0.72).toFixed(1)},${(cy + h * 0.68).toFixed(1)}" fill="#fff" fill-opacity="0.18"/>`;
+    out += `<polygon points="${cx.toFixed(1)},${(cy - dy * 0.68).toFixed(1)} ${(cx + dx * 0.46).toFixed(1)},${(cy - dy * 0.12).toFixed(1)} ${cx.toFixed(1)},${(cy + dy * 0.22).toFixed(1)} ${(cx - dx * 0.46).toFixed(1)},${(cy - dy * 0.12).toFixed(1)}" fill="#fff" fill-opacity="0.46"/>`;
+    out += `<polyline points="${(cx - dx * 0.82).toFixed(1)},${(cy - dy * 0.08).toFixed(1)} ${cx.toFixed(1)},${(cy - dy * 0.86).toFixed(1)} ${(cx + dx * 0.82).toFixed(1)},${(cy - dy * 0.08).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="0.65" stroke-width="0.9" stroke-linecap="round"/>`;
     out += `</g>`;
     return out;
   }
@@ -127,7 +142,8 @@
     const r = s * 0.34;
     return `<g class="glyph-icon">
       <polygon points="${x.toFixed(1)},${(y - r * 1.1).toFixed(1)} ${(x + r).toFixed(1)},${(y - r * 0.2).toFixed(1)} ${x.toFixed(1)},${(y + r * 0.35).toFixed(1)} ${(x - r).toFixed(1)},${(y - r * 0.2).toFixed(1)}" fill="#f6c445" stroke="#855606" stroke-width="1.2"/>
-      <circle cx="${x.toFixed(1)}" cy="${(y - r * 0.35).toFixed(1)}" r="${(r * 0.22).toFixed(1)}" fill="#fff7d6"/>
+      <polygon points="${x.toFixed(1)},${(y - r * 0.92).toFixed(1)} ${(x + r * 0.55).toFixed(1)},${(y - r * 0.25).toFixed(1)} ${x.toFixed(1)},${(y - r * 0.02).toFixed(1)} ${(x - r * 0.55).toFixed(1)},${(y - r * 0.25).toFixed(1)}" fill="#fff3c4" fill-opacity="0.72"/>
+      <circle cx="${x.toFixed(1)}" cy="${(y - r * 0.35).toFixed(1)}" r="${(r * 0.2).toFixed(1)}" fill="#fffdf2"/>
     </g>`;
   }
 
@@ -137,8 +153,19 @@
     const baseFill = opts.islandColor ? `style="fill:${opts.islandColor}"` : '';
     let out = `<polygon points="${hexPts(x, y, s * 0.96)}" class="cell-base${opts.cls ? ' ' + opts.cls : ''}" ${baseFill}/>`;
 
+    // Subtle recessed inner bevel on empty board cells (skip on mini card patterns)
+    if (!stack && s >= 22) {
+      out += `<polygon points="${hexPts(x, y, s * 0.85)}" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="0.9" class="glyph-icon"/>`;
+    }
+
     if (opts.isDry && !stack) {
-      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s * 0.16).toFixed(1)}" fill="none" stroke="#b5853b" stroke-width="1.3" opacity="0.55" class="glyph-icon"/>`;
+      const sr = s * 0.16;
+      out += `<g stroke="#b07c2e" stroke-width="1.25" stroke-linecap="round" fill="none" opacity="0.58" class="glyph-icon">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sr.toFixed(1)}"/>
+        <path d="M${x.toFixed(1)},${(y - sr * 1.7).toFixed(1)} v${(sr * 0.42).toFixed(1)} M${x.toFixed(1)},${(y + sr * 1.28).toFixed(1)} v${(sr * 0.42).toFixed(1)} M${(x - sr * 1.7).toFixed(1)},${y.toFixed(1)} h${(sr * 0.42).toFixed(1)} M${(x + sr * 1.28).toFixed(1)},${y.toFixed(1)} h${(sr * 0.42).toFixed(1)}"/>
+      </g>`;
+    } else if (opts.isIrrigated && !stack) {
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s * 0.17).toFixed(1)}" fill="none" stroke="#4c9ac4" stroke-width="1.2" stroke-dasharray="2.2 2" opacity="0.52" class="glyph-icon"/>`;
     }
 
     const tokens = stack === '*K' ? ['*', 'K'] : stack.split('');
@@ -181,7 +208,7 @@
       const fill = opts.isWhisper ? '#b77ff0' : (opts.isSpirit ? '#54d9e6' : '#f7be4f');
       const stroke = opts.isWhisper ? '#4c1d7a' : (opts.isSpirit ? '#145a63' : '#7a4506');
       out += `<circle cx="${x.toFixed(1)}" cy="${(ty - s * 0.22).toFixed(1)}" r="${(s * 0.3).toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>`;
-      out += `<circle cx="${(x - s * 0.08).toFixed(1)}" cy="${(ty - s * 0.29).toFixed(1)}" r="${(s * 0.08).toFixed(1)}" fill="#fff" fill-opacity="0.8"/>`;
+      out += `<circle cx="${(x - s * 0.08).toFixed(1)}" cy="${(ty - s * 0.29).toFixed(1)}" r="${(s * 0.08).toFixed(1)}" fill="#fff" fill-opacity="0.82"/>`;
     }
     return out;
   }
@@ -264,8 +291,21 @@
     const order = b.cells.map((c, i) => i).sort((a, c) => xy[a][1] - xy[c][1]);
     let out = `<svg viewBox="${minX.toFixed(1)} ${minY.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" class="board">`;
 
+    if (b.buildingRule === 'plaza4') {
+      const [px, py] = pos(1, 2, s);
+      const pr = s * 0.62;
+      out += `<g class="glyph-icon" opacity="0.65">
+        <polygon points="${hexPts(px, py, s * 0.88)}" fill="rgba(140,104,84,0.18)" stroke="rgba(130,94,74,0.48)" stroke-width="1.3"/>
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(pr * 0.72).toFixed(1)}" fill="none" stroke="rgba(120,86,66,0.5)" stroke-width="1.2"/>
+        <polygon points="${px.toFixed(1)},${(py - pr * 0.56).toFixed(1)} ${(px + pr * 0.16).toFixed(1)},${(py - pr * 0.16).toFixed(1)} ${(px + pr * 0.56).toFixed(1)},${py.toFixed(1)} ${(px + pr * 0.16).toFixed(1)},${(py + pr * 0.16).toFixed(1)} ${px.toFixed(1)},${(py + pr * 0.56).toFixed(1)} ${(px - pr * 0.16).toFixed(1)},${(py + pr * 0.16).toFixed(1)} ${(px - pr * 0.56).toFixed(1)},${py.toFixed(1)} ${(px - pr * 0.16).toFixed(1)},${(py - pr * 0.16).toFixed(1)}" fill="rgba(130,94,74,0.34)"/>
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(pr * 0.14).toFixed(1)}" fill="#f6efe6" stroke="rgba(120,86,66,0.55)" stroke-width="1"/>
+      </g>`;
+    }
+
     for (const i of order) {
-      const isDryUnirrigated = b.hasDry && b.dry[i] && !b.nbrs[i].some((n) => n !== p.sanctuaryCell && p.stacks[n] === 'W');
+      const hasAdjWater = b.nbrs[i].some((n) => n !== p.sanctuaryCell && p.stacks[n] === 'W');
+      const isDryUnirrigated = b.hasDry && b.dry[i] && !hasAdjWater;
+      const isDryIrrigated = b.hasDry && b.dry[i] && hasAdjWater;
       const isSancCell = i === p.sanctuaryCell;
       const classes = [];
       if (lensHit.has(i)) classes.push('lens-hit');
@@ -286,6 +326,7 @@
           ghost: showGhost ? ghostColor : null,
           islandColor: islandColorMap[i] || null,
           isDry: isDryUnirrigated,
+          isIrrigated: isDryIrrigated,
           isSanctuary: isSancCell,
           animToken: interactive && anim.cell === i && anim.kind === 'token',
           animCube: interactive && anim.cell === i && anim.kind === 'cube',
