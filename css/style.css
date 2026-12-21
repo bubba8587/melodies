@@ -971,8 +971,18 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   .opp:hover { transform: none; }
 }
 
-/* ---------- VISIBILITY HELPERS ---------- */
+/* ---------- ICON BUTTONS & VISIBILITY HELPERS ---------- */
 .mob-only { display: none; }
+.topbar .iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+#soundbtn .ic-on { display: inline; }
+#soundbtn .ic-off { display: none; }
+#soundbtn.muted .ic-on { display: none; }
+#soundbtn.muted .ic-off { display: inline; }
 
 /* ---------- DESKTOP COMPACT PROPORTIONS ---------- */
 @media (min-width: 961px) {
@@ -991,33 +1001,36 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   .desk-only { display: none !important; }
   .mob-only { display: inline-flex; }
 
+  /* Ultra-clean single-row 42px header */
   .topbar {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
     padding: 6px 10px;
   }
-  .brand { gap: 6px; }
+  .brand { gap: 6px; flex-shrink: 0; }
   .brand h1 { font-size: 16px; }
   .brand-mark { width: 26px; height: 26px; border-radius: 7px; }
   .status-pill {
-    order: 3;
-    flex: 1 1 100%;
-    font-size: 11.5px;
-    padding: 3px 8px;
-    text-align: center;
+    font-size: 11px;
+    padding: 2px 8px;
+    min-width: 0;
   }
   .status-pill:empty { display: none; }
-  .hbtns { margin-left: auto; gap: 4px; }
-  .topbar .iconbtn,
-  .topbar button.primary {
-    padding: 4px 8px;
-    font-size: 11.5px;
+  .hbtns { margin-left: auto; gap: 4px; flex-shrink: 0; }
+  .topbar .btn-lbl { display: none; }
+  .topbar .iconbtn {
+    padding: 5px 7px;
     min-height: 28px;
     border-radius: 7px;
   }
-  .topbar .iconbtn#speedbtn { display: none; }
+  .topbar button.primary {
+    padding: 4px 10px;
+    font-size: 12px;
+    min-height: 28px;
+    border-radius: 7px;
+  }
 
-  /* Single-screen vertical flex flow using display:contents on #left and #center */
+  /* Single-screen vertical flex flow using display:contents */
   .tabletop {
     display: flex;
     flex-direction: column;
@@ -1026,11 +1039,8 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     max-width: 560px;
     margin: 0 auto;
   }
-  #left, #center {
-    display: contents;
-  }
+  #left, #center { display: contents; }
 
-  /* Order: Score Lens -> Token Trios -> Hex Board -> Hand/Actions -> Sanctuary -> Habitats -> Market */
   #myscore      { order: 1; }
   #display      { order: 2; }
   #boardwrap    { order: 3; }
@@ -1040,69 +1050,67 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   #mydone       { order: 7; }
   #market       { order: 8; }
 
-  /* Compact single-row scrollable Score Lens */
+  /* Zero-scroll compact Score Lens: color dot + number, all categories visible at once */
   .score-lens {
     flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    justify-content: space-between;
     padding: 4px 8px;
-    gap: 5px;
+    gap: 3px;
     border-radius: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
   .score-lens::-webkit-scrollbar { display: none; }
   .score-total {
-    position: sticky;
-    left: 0;
-    background: rgba(250, 246, 238, 0.96);
-    z-index: 2;
     font-size: 17px;
-    padding-right: 8px;
+    padding-right: 7px;
+    margin-right: 0;
   }
+  .lens-lbl { display: none; }
   .lens-chip {
-    flex-shrink: 0;
-    padding: 3px 7px;
-    font-size: 11px;
-    gap: 4px;
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 3px 5px;
+    font-size: 11.5px;
+    gap: 3px;
   }
 
-  /* All 5 (or 3) Token Trios in ONE compact row! */
+  /* All 5 (or 3) Token Trios in ONE crisp row */
   #display {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
     gap: 5px;
     width: 100%;
   }
   #display .set {
     min-height: 36px;
-    padding: 4px 3px;
+    padding: 3px 2px;
     gap: 0;
     border-radius: 10px;
     justify-content: center;
   }
   #display .chip {
-    width: 22px;
-    height: 22px;
+    width: 23px;
+    height: 23px;
     margin: 0 -1px;
   }
 
-  /* Crisp centered Hex Board sized so everything fits on 1 screen */
+  /* Full-width Hex Board with tight padding -> bigger, easier-to-tap hexes */
   .board-frame {
     width: 100%;
-    max-width: 344px;
+    max-width: 100%;
     margin: 0 auto;
-    padding: 5px 6px 6px;
+    padding: 4px 6px 5px;
     border-radius: 14px;
   }
 
-  /* Inline Hand + Undo + End turn bar right under board */
+  /* Inline Hand + Undo + End turn */
   .handrow {
     width: 100%;
     max-width: none;
-    padding: 5px 8px;
-    min-height: 44px;
-    border-radius: 11px;
+    padding: 4px 8px;
+    min-height: 42px;
+    border-radius: 10px;
     gap: 6px;
   }
   .hand-tray { gap: 4px; }
@@ -1125,7 +1133,7 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
   .sanc-info { font-size: 11.5px; }
   .sanc-info b { font-size: 12.5px; }
 
-  /* Your 4 Habitats: all 4 side-by-side in 1 compact row! */
+  /* Your 4 Habitats: all 4 side-by-side */
   .mycards-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1133,46 +1141,44 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     width: 100%;
   }
   .mycards-row .slot-empty {
-    min-height: 102px;
+    min-height: 112px;
     border-radius: 10px;
   }
+  .mycards-row .card-art { height: 46px; }
+  .mycards-row .pattern { height: 42px; }
 
-  /* Animal Market: compact horizontal strip (all 5 visible/peekable right below Habitats) */
+  /* Animal Market: ALL 5 cards visible side-by-side with ZERO scrolling! */
   #market {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
     width: 100%;
-    padding-bottom: 2px;
   }
-  #market::-webkit-scrollbar { display: none; }
-  #market .card {
-    flex: 0 0 88px;
-    scroll-snap-align: start;
+  #market.solo-market {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
-  #market .card.empty { flex: 0 0 88px; min-height: 102px; }
+  #market .card.empty { min-height: 106px; }
+  #market .card-art { height: 44px; padding: 3px 4px; }
+  #market .card-title { font-size: 9.5px; }
+  #market .pattern { height: 38px; }
 
-  /* Compact mobile card anatomy so BOTH Habitats + Market fit on 1 screen! */
-  .card { border-radius: 10px; }
-  .card-art { height: 38px; padding: 3px 5px; }
+  /* Compact mobile card anatomy (fits 5-cube tracks on 1 line!) */
+  .card { border-radius: 9px; }
+  .card-art { padding: 3px 5px; }
   .card-title { font-size: 10.5px; }
-  .moon-badge, .spirit-badge, .whisper-badge { font-size: 7.5px; padding: 1px 4px; top: 3px; right: 3px; }
-  .card-body { padding: 3px 3px 4px; gap: 2px; }
-  .pattern { height: 38px; }
-  .track { gap: 2px; }
-  .pt { min-width: 16px; height: 16px; font-size: 9.5px; border-radius: 4px; }
-  .spirit-rule { font-size: 8.5px; padding: 2px 3px; }
-  .sanc-free-btn { font-size: 9px; padding: 2px 4px; margin-top: 2px; }
+  .moon-badge, .spirit-badge, .whisper-badge { font-size: 7px; padding: 1px 4px; top: 3px; right: 3px; }
+  .card-body { padding: 3px 2px 4px; gap: 2px; }
+  .track { flex-wrap: nowrap; gap: 1.5px; }
+  .pt { min-width: 12px; height: 15px; padding: 0 2px; font-size: 8.5px; border-radius: 4px; }
+  .spirit-rule { font-size: 8px; padding: 2px 3px; }
+  .sanc-free-btn { font-size: 8.5px; padding: 2px 3px; margin-top: 2px; }
   .discard-btn { padding: 1px 4px; font-size: 9px; }
 
   .done-strip { margin-top: 0; gap: 4px; }
   .done-pill { font-size: 10.5px; padding: 2px 7px; }
 
-  /* Right panel (Players / Solo / Log) becomes a clean overlay sheet on mobile */
+  /* Right panel (Players / Solo / Log) overlay sheet */
   #right {
     display: none;
     position: fixed;

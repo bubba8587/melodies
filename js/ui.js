@@ -195,7 +195,7 @@
     const b = E.board(st);
     const xy = b.cells.map((c) => pos(c.q, c.r, s));
     const xs = xy.map((v) => v[0]), ys = xy.map((v) => v[1]);
-    const padX = s * 1.15, padTop = s * 1.45, padBot = s * 1.05;
+    const padX = s * 1.04, padTop = s * 1.15, padBot = s * 0.96;
     const minX = Math.min(...xs) - padX, minY = Math.min(...ys) - padTop;
     const w = Math.max(...xs) - minX + padX, h = Math.max(...ys) - minY + padBot;
 
@@ -467,13 +467,12 @@
       ? `<div class="set ${myTurn && st.turn.setIdx === null ? 'clickable' : ''}" data-set="${i}">${set.map((c) => tokenChip(c)).join('')}</div>`
       : '<div class="set empty"></div>').join('');
 
-    const plBtn = $('playersbtn');
-    if (plBtn) plBtn.textContent = st.solo ? 'Solo' : 'Players';
     const shTitle = $('sheettitle');
     if (shTitle) shTitle.textContent = st.solo ? 'Solo' : 'Players';
 
     const canTake = myTurn && !st.turn.tookCard && !st.turn.discardedCard && me.cards.length < E.MAX_CARDS;
     const canDiscard = st.solo && myTurn && !st.turn.tookCard && !st.turn.discardedCard;
+    $('market').className = 'card-grid' + (st.solo ? ' solo-market' : '');
     $('market').innerHTML = st.market.map((c, i) => {
       if (!c) return '<div class="card empty"></div>';
       const discBtn = canDiscard ? `<button class="discard-btn" data-discard="${i}" title="Discard">×</button>` : '';
@@ -483,7 +482,7 @@
     // Score Lens bar
     const sc = E.score(st, 0);
     const lensChip = (id, dotCls, label, val) =>
-      `<span class="lens-chip ${activeLens === id ? 'active' : ''}" data-lens="${id}"><span class="sdot ${dotCls}"></span>${label} <b>${val}</b></span>`;
+      `<span class="lens-chip ${activeLens === id ? 'active' : ''}" data-lens="${id}" title="${label}"><span class="sdot ${dotCls}"></span><span class="lens-lbl">${label}</span> <b>${val}</b></span>`;
     const waterLabel = b.waterMode === 'islands' ? 'Islands' : 'River';
     $('myscore').innerHTML =
       `<div class="score-total">${sc.total}</div>` +
@@ -492,10 +491,10 @@
       lensChip('field', 'y', 'Fields', sc.field) +
       lensChip('building', 'k', 'Bldg', sc.building) +
       lensChip('water', 'w', waterLabel, sc.water) +
-      `<span class="lens-chip" style="cursor:default"><span class="sdot a"></span>Animals <b>${sc.animals}</b></span>` +
-      (st.opts.whispers ? `<span class="lens-chip" style="cursor:default"><span class="sdot wh"></span>Whispers <b>${sc.whispers}</b></span>` : '') +
+      `<span class="lens-chip" style="cursor:default" title="Animals"><span class="sdot a"></span><span class="lens-lbl">Animals</span> <b>${sc.animals}</b></span>` +
+      (st.opts.whispers ? `<span class="lens-chip" style="cursor:default" title="Whispers"><span class="sdot wh"></span><span class="lens-lbl">Whispers</span> <b>${sc.whispers}</b></span>` : '') +
       (me.sanctuary ? lensChip('sanctuary', 'sc', 'Sanctuary', sc.sanctuary) : '') +
-      (me.spirit ? `<span class="lens-chip" style="cursor:default" title="${me.spirit.text}"><span class="sdot sp"></span>Spirit <b>${me.spiritActivated ? sc.spirit : 0}</b></span>` : '');
+      (me.spirit ? `<span class="lens-chip" style="cursor:default" title="${me.spirit.text}"><span class="sdot sp"></span><span class="lens-lbl">Spirit</span> <b>${me.spiritActivated ? sc.spirit : 0}</b></span>` : '');
 
     $('myboard').innerHTML = boardSVG(me, 35, true, activeLens);
     updateHoverTip();
@@ -853,7 +852,7 @@
     }
   }
 
-  function syncAudioBtn() { $('soundbtn').textContent = FX.isMuted() ? 'Muted' : 'Sound'; }
+  function syncAudioBtn() { $('soundbtn').classList.toggle('muted', FX.isMuted()); }
 
   function init() {
     document.body.addEventListener('click', onClick);
