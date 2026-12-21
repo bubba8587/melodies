@@ -1248,6 +1248,34 @@ button, .set, .card, .handtok, .lens-chip, .opp, svg.board g.clickable {
     border-radius: 7px;
   }
 
+  /* Fullscreen / PWA safe-area clearance: 2-row centered header avoids camera cutouts & rounded corners */
+  body.is-fs .topbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: max(30px, calc(env(safe-area-inset-top) + 12px)) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left));
+  }
+  body.is-fs .hbtns {
+    margin-left: 0;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+  body.is-fs .topbar .iconbtn {
+    padding: 6px 9px;
+    min-height: 31px;
+  }
+  body.is-fs .topbar button.primary {
+    padding: 5px 13px;
+    min-height: 31px;
+  }
+  body.is-fs .tabletop {
+    padding-top: 10px;
+  }
+  body.is-fs .toast {
+    top: max(112px, calc(env(safe-area-inset-top) + 94px));
+  }
+
   /* Single-screen vertical flex flow using display:contents */
   .tabletop {
     display: flex;

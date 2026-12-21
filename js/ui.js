@@ -1045,10 +1045,16 @@
     const fsBtn = $('fsbtn');
     const fsRoot = document.documentElement;
     const canFs = !!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen);
-    if (!canFs || window.matchMedia('(display-mode: standalone)').matches) {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+    if (!canFs || isStandalone) {
       fsBtn.classList.add('hidden');
+      if (isStandalone) document.body.classList.add('is-fs');
     } else {
-      const syncFs = () => fsBtn.classList.toggle('is-fs', !!(document.fullscreenElement || document.webkitFullscreenElement));
+      const syncFs = () => {
+        const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        fsBtn.classList.toggle('is-fs', active);
+        document.body.classList.toggle('is-fs', active);
+      };
       fsBtn.onclick = () => {
         const active = document.fullscreenElement || document.webkitFullscreenElement;
         if (active) {
